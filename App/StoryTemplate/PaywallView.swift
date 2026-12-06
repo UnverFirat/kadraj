@@ -100,7 +100,7 @@ struct PaywallView: View {
                 .padding(.top, 4)
             Text("Pro'ya geç")
                 .font(.system(size: 28, weight: .bold))
-            Text(reason ?? "Tüm şablonlar, tüm müzikler, filigransız video")
+            Text(reason ?? String(localized: "Tüm şablonlar, tüm müzikler, filigransız video"))
                 .font(.system(size: 14))
                 .foregroundStyle(.white.opacity(0.6))
                 .multilineTextAlignment(.center)

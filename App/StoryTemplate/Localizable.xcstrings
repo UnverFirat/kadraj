@@ -2,6 +2,17 @@
   "sourceLanguage": "tr",
   "version": "1.0",
   "strings": {
+    "%%%lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        }
+      }
+    },
     "%@ Pro şablon": {
       "extractionState": "manual",
       "localizations": {
@@ -35,6 +46,17 @@
         }
       }
     },
+    "%@ çıktısı Videolarım'a eklendi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ version added to My Videos"
+          }
+        }
+      }
+    },
     "%@%@ / %@. Abonelik, dönem bitiminden en az 24 saat önce iptal edilmezse otomatik yenilenir ve ücret Apple hesabına yansır. İptal: Ayarlar → Apple Kimliği → Abonelikler.": {
       "extractionState": "manual",
       "localizations": {
@@ -42,6 +64,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@%2$@ / %3$@. Unless cancelled at least 24 hours before the period ends, the subscription renews automatically and is charged to your Apple account. Cancel in Settings → Apple Account → Subscriptions."
+          }
+        }
+      }
+    },
+    "%@, yarım kalmış iş, %lld medya": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, unfinished draft, %2$lld media"
           }
         }
       }
@@ -75,6 +108,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld photos · %2$lld s"
+          }
+        }
+      }
+    },
+    "%lld fotoğraf/video · %lld sn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld photos/videos · %2$lld s"
           }
         }
       }
@@ -119,6 +163,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld media · %2$lld s"
+          }
+        }
+      }
+    },
+    "%lld sn'lik klibin %@ anından %@ sn'si kullanılacak.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uses %3$@ s of your %1$lld s clip, starting at %2$@."
           }
         }
       }
@@ -189,6 +244,446 @@
         }
       }
     },
+    "%lld. adımın notu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step %lld note"
+          }
+        }
+      }
+    },
+    "%lld. anın saati": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moment %lld time"
+          }
+        }
+      }
+    },
+    "%lld. dersin adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Class %lld name"
+          }
+        }
+      }
+    },
+    "%lld. dersin eğitmeni": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Class %lld coach"
+          }
+        }
+      }
+    },
+    "%lld. dersin saati": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Class %lld time"
+          }
+        }
+      }
+    },
+    "%lld. durağın adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop %lld name"
+          }
+        }
+      }
+    },
+    "%lld. durağın açıklaması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop %lld caption"
+          }
+        }
+      }
+    },
+    "%lld. durağın etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop %lld label"
+          }
+        }
+      }
+    },
+    "%lld. durağın notu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop %lld note"
+          }
+        }
+      }
+    },
+    "%lld. durağın numarası": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop %lld number"
+          }
+        }
+      }
+    },
+    "%lld. görünümün başlığı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look %lld title"
+          }
+        }
+      }
+    },
+    "%lld. görünümün etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look %lld label"
+          }
+        }
+      }
+    },
+    "%lld. görünümün numarası": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look %lld number"
+          }
+        }
+      }
+    },
+    "%lld. gün": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day %lld"
+          }
+        }
+      }
+    },
+    "%lld. günün konusu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day %lld topic"
+          }
+        }
+      }
+    },
+    "%lld. hareket": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercise %lld"
+          }
+        }
+      }
+    },
+    "%lld. hizmetin süresi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service %lld duration"
+          }
+        }
+      }
+    },
+    "%lld. ipucu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip %lld"
+          }
+        }
+      }
+    },
+    "%lld. içecek adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drink %lld name"
+          }
+        }
+      }
+    },
+    "%lld. içeceğin fiyatı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drink %lld price"
+          }
+        }
+      }
+    },
+    "%lld. kelime": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Word %lld"
+          }
+        }
+      }
+    },
+    "%lld. kelimenin sırası": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Word %lld counter"
+          }
+        }
+      }
+    },
+    "%lld. kombinin adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outfit %lld name"
+          }
+        }
+      }
+    },
+    "%lld. kombinin etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outfit %lld label"
+          }
+        }
+      }
+    },
+    "%lld. kombinin fiyatı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outfit %lld price"
+          }
+        }
+      }
+    },
+    "%lld. kombinin sorusu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outfit %lld question"
+          }
+        }
+      }
+    },
+    "%lld. konserin tarihi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show %lld date"
+          }
+        }
+      }
+    },
+    "%lld. konserin şehri": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show %lld city"
+          }
+        }
+      }
+    },
+    "%lld. madde": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item %lld"
+          }
+        }
+      }
+    },
+    "%lld. maddenin işareti": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item %lld check mark"
+          }
+        }
+      }
+    },
+    "%lld. odanın adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Room %lld name"
+          }
+        }
+      }
+    },
+    "%lld. odanın notu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Room %lld note"
+          }
+        }
+      }
+    },
+    "%lld. odanın numarası": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Room %lld number"
+          }
+        }
+      }
+    },
+    "%lld. odanın üst yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Room %lld kicker"
+          }
+        }
+      }
+    },
+    "%lld. parçanın etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piece %lld label"
+          }
+        }
+      }
+    },
+    "%lld. satırın değeri": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Line %lld value"
+          }
+        }
+      }
+    },
+    "%lld. satırın etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Line %lld label"
+          }
+        }
+      }
+    },
+    "%lld. özelliğin değeri": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feature %lld value"
+          }
+        }
+      }
+    },
+    "%lld. özelliğin etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feature %lld label"
+          }
+        }
+      }
+    },
+    "%lld. ürün": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Product %lld"
+          }
+        }
+      }
+    },
     "%lld. ürün adı": {
       "extractionState": "manual",
       "localizations": {
@@ -222,6 +717,61 @@
         }
       }
     },
+    "%lld. ürünün numarası": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Product %lld number"
+          }
+        }
+      }
+    },
+    "%lld. şarkı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Song %lld"
+          }
+        }
+      }
+    },
+    "%lld. şarkının süresi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Song %lld length"
+          }
+        }
+      }
+    },
+    "%lld. şık": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Option %lld"
+          }
+        }
+      }
+    },
+    "%lld. şıkkın harfi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Option %lld letter"
+          }
+        }
+      }
+    },
     "%lld/%lld": {
       "extractionState": "manual",
       "localizations": {
@@ -229,6 +779,116 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "1. hafta başlığı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week 1 title"
+          }
+        }
+      }
+    },
+    "1. hafta notu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week 1 note"
+          }
+        }
+      }
+    },
+    "1. sahnenin tarihi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scene 1 date"
+          }
+        }
+      }
+    },
+    "1. sahnenin yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scene 1 text"
+          }
+        }
+      }
+    },
+    "1. seçenek": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Option 1"
+          }
+        }
+      }
+    },
+    "2. sahnenin alt yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scene 2 subtitle"
+          }
+        }
+      }
+    },
+    "2. sahnenin isimleri": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scene 2 names"
+          }
+        }
+      }
+    },
+    "2. seçenek": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Option 2"
+          }
+        }
+      }
+    },
+    "8. hafta başlığı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week 8 title"
+          }
+        }
+      }
+    },
+    "8. hafta notu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week 8 note"
           }
         }
       }
@@ -266,6 +926,28 @@
         }
       }
     },
+    "Adet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quantity"
+          }
+        }
+      }
+    },
+    "Adres": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Address"
+          }
+        }
+      }
+    },
     "Adım %lld": {
       "extractionState": "manual",
       "localizations": {
@@ -288,6 +970,17 @@
         }
       }
     },
+    "Albüm adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Album name"
+          }
+        }
+      }
+    },
     "Alt bilgi": {
       "extractionState": "manual",
       "localizations": {
@@ -306,6 +999,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bottom label"
+          }
+        }
+      }
+    },
+    "Alt sınır": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimum"
           }
         }
       }
@@ -398,6 +1102,28 @@
         }
       }
     },
+    "Ayraç yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Divider text"
+          }
+        }
+      }
+    },
+    "Ayrıntı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detail"
+          }
+        }
+      }
+    },
     "Açıklama": {
       "extractionState": "manual",
       "localizations": {
@@ -420,6 +1146,17 @@
         }
       }
     },
+    "Balon çıkartması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balloon sticker"
+          }
+        }
+      }
+    },
     "Başka bir kelime dene ya da filtreyi kaldır.": {
       "extractionState": "manual",
       "localizations": {
@@ -427,6 +1164,61 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try another word or clear the filter."
+          }
+        }
+      }
+    },
+    "Başlangıç tarihi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start date"
+          }
+        }
+      }
+    },
+    "Başlık": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title"
+          }
+        }
+      }
+    },
+    "Başvuru bilgisi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to apply"
+          }
+        }
+      }
+    },
+    "Bebek çıkartması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baby sticker"
+          }
+        }
+      }
+    },
+    "Bilet durumu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ticket status"
           }
         }
       }
@@ -486,6 +1278,17 @@
         }
       }
     },
+    "Boyut": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size"
+          }
+        }
+      }
+    },
     "Bu dosya açılamadı. iCloud'daki bir video olabilir — indirilmesini bekleyip tekrar dener misin?": {
       "extractionState": "manual",
       "localizations": {
@@ -508,6 +1311,28 @@
         }
       }
     },
+    "Bu klibi kaldır": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove this clip"
+          }
+        }
+      }
+    },
+    "Bu oran hazırlanamadı. Tekrar dener misin?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t prepare this ratio. Try again?"
+          }
+        }
+      }
+    },
     "Bu parça Pro": {
       "extractionState": "manual",
       "localizations": {
@@ -515,6 +1340,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "This track is Pro"
+          }
+        }
+      }
+    },
+    "Bu video filigransız": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No watermark on this video"
           }
         }
       }
@@ -563,6 +1399,39 @@
         }
       }
     },
+    "Bugün açıklaması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today caption"
+          }
+        }
+      }
+    },
+    "Bugün etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today label"
+          }
+        }
+      }
+    },
+    "Bundan sonraki videolarına küçük bir filigran eklenecek. Pro'da hepsi filigransız kalır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your next videos will have a small watermark. With Pro, they all stay watermark-free."
+          }
+        }
+      }
+    },
     "Bölüm": {
       "extractionState": "manual",
       "localizations": {
@@ -574,6 +1443,17 @@
         }
       }
     },
+    "Büyük sayı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Big number"
+          }
+        }
+      }
+    },
     "CDN yapılandırılmamış": {
       "extractionState": "manual",
       "localizations": {
@@ -581,6 +1461,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "CDN not configured"
+          }
+        }
+      }
+    },
+    "Canlı etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vivid label"
+          }
+        }
+      }
+    },
+    "Cevap": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answer"
+          }
+        }
+      }
+    },
+    "Cevap etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answer label"
           }
         }
       }
@@ -629,6 +1542,17 @@
         }
       }
     },
+    "Davet yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invitation text"
+          }
+        }
+      }
+    },
     "Deneme süresi devam ediyor": {
       "extractionState": "manual",
       "localizations": {
@@ -662,6 +1586,28 @@
         }
       }
     },
+    "Devam et": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue editing"
+          }
+        }
+      }
+    },
+    "Değer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Value"
+          }
+        }
+      }
+    },
     "Değiştir": {
       "extractionState": "manual",
       "localizations": {
@@ -669,6 +1615,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Change"
+          }
+        }
+      }
+    },
+    "Dilek yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wish"
           }
         }
       }
@@ -717,6 +1674,17 @@
         }
       }
     },
+    "Ek bilgi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extra info"
+          }
+        }
+      }
+    },
     "Eski fiyat": {
       "extractionState": "manual",
       "localizations": {
@@ -724,6 +1692,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Old price"
+          }
+        }
+      }
+    },
+    "Eski fiyat etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Old price label"
           }
         }
       }
@@ -757,6 +1736,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Event"
+          }
+        }
+      }
+    },
+    "Evcil hayvan bilgisi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pet details"
+          }
+        }
+      }
+    },
+    "Evcil hayvanın adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pet name"
           }
         }
       }
@@ -937,6 +1938,17 @@
         }
       }
     },
+    "Geri al": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move earlier"
+          }
+        }
+      }
+    },
     "Geri yükle": {
       "extractionState": "manual",
       "localizations": {
@@ -970,6 +1982,50 @@
         }
       }
     },
+    "Geçerlilik": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Validity"
+          }
+        }
+      }
+    },
+    "Geçmiş açıklaması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Past caption"
+          }
+        }
+      }
+    },
+    "Geçmiş etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Past label"
+          }
+        }
+      }
+    },
+    "Giriş açıklaması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrance caption"
+          }
+        }
+      }
+    },
     "Giriş başlığı": {
       "extractionState": "manual",
       "localizations": {
@@ -981,6 +2037,17 @@
         }
       }
     },
+    "Giriş etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrance label"
+          }
+        }
+      }
+    },
     "Gizlilik Politikası": {
       "extractionState": "manual",
       "localizations": {
@@ -988,6 +2055,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "Privacy Policy"
+          }
+        }
+      }
+    },
+    "Grup adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Band name"
+          }
+        }
+      }
+    },
+    "Gönderi 4:5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Post 4:5"
+          }
+        }
+      }
+    },
+    "Gün batımı yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunset quote"
           }
         }
       }
@@ -1010,6 +2110,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "About"
+          }
+        }
+      }
+    },
+    "Hareketin adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercise name"
           }
         }
       }
@@ -1069,6 +2180,72 @@
         }
       }
     },
+    "Hikâye 9:16": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story 9:16"
+          }
+        }
+      }
+    },
+    "Hizmetler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Services"
+          }
+        }
+      }
+    },
+    "Hız": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed"
+          }
+        }
+      }
+    },
+    "Hız notu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed note"
+          }
+        }
+      }
+    },
+    "Hız videonun süresini değiştirmez; klibin bu sahneye sığdırılan bölümünü değiştirir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed doesn’t change the video’s length; it changes how much of the clip fits into this scene."
+          }
+        }
+      }
+    },
+    "Işıltı %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparkle %lld"
+          }
+        }
+      }
+    },
     "KLASİK": {
       "extractionState": "manual",
       "localizations": {
@@ -1091,6 +2268,138 @@
         }
       }
     },
+    "Kadraj, başlangıç ve hız için bir kareye dokun": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a clip to adjust framing, start and speed"
+          }
+        }
+      }
+    },
+    "Kadrajı sıfırla": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset framing"
+          }
+        }
+      }
+    },
+    "Kalan gün": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days left"
+          }
+        }
+      }
+    },
+    "Kaldığın yerden devam": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picking up where you left off"
+          }
+        }
+      }
+    },
+    "Kalp %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart %lld"
+          }
+        }
+      }
+    },
+    "Kalp çıkartması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart sticker"
+          }
+        }
+      }
+    },
+    "Kampanya başlığı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promo title"
+          }
+        }
+      }
+    },
+    "Kampanya eylem yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promo call to action"
+          }
+        }
+      }
+    },
+    "Kampanya rozeti": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promo badge"
+          }
+        }
+      }
+    },
+    "Kapak alt yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cover subtitle"
+          }
+        }
+      }
+    },
+    "Kapak başlığı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cover title"
+          }
+        }
+      }
+    },
+    "Kapak üst yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cover kicker"
+          }
+        }
+      }
+    },
     "Kapanış başlığı": {
       "extractionState": "manual",
       "localizations": {
@@ -1098,6 +2407,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "Closing title"
+          }
+        }
+      }
+    },
+    "Kapanış eylem yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closing call to action"
+          }
+        }
+      }
+    },
+    "Kapanış kullanıcı adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closing handle"
+          }
+        }
+      }
+    },
+    "Kapanış tarihi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closing date"
           }
         }
       }
@@ -1113,6 +2455,17 @@
         }
       }
     },
+    "Kapanış çıkartması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closing sticker"
+          }
+        }
+      }
+    },
     "Kapat": {
       "extractionState": "manual",
       "localizations": {
@@ -1120,6 +2473,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Close"
+          }
+        }
+      }
+    },
+    "Kare 1:1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Square 1:1"
           }
         }
       }
@@ -1157,6 +2521,28 @@
         }
       }
     },
+    "Kayıt göstergesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording indicator"
+          }
+        }
+      }
+    },
+    "Kelime": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Word"
+          }
+        }
+      }
+    },
     "Kendi fotoğraf ve videolarını ekle": {
       "extractionState": "manual",
       "localizations": {
@@ -1179,6 +2565,17 @@
         }
       }
     },
+    "Klasik": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classic"
+          }
+        }
+      }
+    },
     "Klasik • %lld medya": {
       "extractionState": "manual",
       "localizations": {
@@ -1186,6 +2583,83 @@
           "stringUnit": {
             "state": "translated",
             "value": "Classic • %lld media"
+          }
+        }
+      }
+    },
+    "Klibi ayarlamak için dokun": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to adjust the clip"
+          }
+        }
+      }
+    },
+    "Klip %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clip %lld"
+          }
+        }
+      }
+    },
+    "Klip %lld / %lld — medyayla birlikte kadrajı, başlangıcı ve hızı da taşınır": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clip %1$lld of %2$lld — its framing, start point and speed move with it"
+          }
+        }
+      }
+    },
+    "Klip başlangıcı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clip start"
+          }
+        }
+      }
+    },
+    "Klip bu sahne için kısa: kalan bölüm sahneye yayılacak.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This clip is too short for this scene, so what’s left will be stretched to fill it."
+          }
+        }
+      }
+    },
+    "Konfeti çıkartması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confetti sticker"
+          }
+        }
+      }
+    },
+    "Kontenjan": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seats"
           }
         }
       }
@@ -1223,6 +2697,28 @@
         }
       }
     },
+    "Koşullar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms"
+          }
+        }
+      }
+    },
+    "Kulaklık çıkartması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Headphones sticker"
+          }
+        }
+      }
+    },
     "Kullanıcı adı": {
       "extractionState": "manual",
       "localizations": {
@@ -1245,6 +2741,28 @@
         }
       }
     },
+    "Kupon kodu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coupon code"
+          }
+        }
+      }
+    },
+    "Kursun adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Course name"
+          }
+        }
+      }
+    },
     "Kütüphanenin tamamı kullanılabilir": {
       "extractionState": "manual",
       "localizations": {
@@ -1252,6 +2770,61 @@
           "stringUnit": {
             "state": "translated",
             "value": "The whole library is yours"
+          }
+        }
+      }
+    },
+    "Küçük not": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine print"
+          }
+        }
+      }
+    },
+    "Lale çıkartması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tulip sticker"
+          }
+        }
+      }
+    },
+    "Liste alt bilgisi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List footer"
+          }
+        }
+      }
+    },
+    "Liste alt yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List subtitle"
+          }
+        }
+      }
+    },
+    "Liste başlığı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List title"
           }
         }
       }
@@ -1267,6 +2840,39 @@
         }
       }
     },
+    "Liste özeti": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List summary"
+          }
+        }
+      }
+    },
+    "Makyajın adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look name"
+          }
+        }
+      }
+    },
+    "Malzeme": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Material"
+          }
+        }
+      }
+    },
     "Marka": {
       "extractionState": "manual",
       "localizations": {
@@ -1274,6 +2880,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Brand"
+          }
+        }
+      }
+    },
+    "Masa açıklaması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Table caption"
+          }
+        }
+      }
+    },
+    "Masa etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Table label"
           }
         }
       }
@@ -1366,6 +2994,17 @@
         }
       }
     },
+    "Medyayı değiştir": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace media"
+          }
+        }
+      }
+    },
     "Mekân": {
       "extractionState": "manual",
       "localizations": {
@@ -1373,6 +3012,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Venue"
+          }
+        }
+      }
+    },
+    "Mekân bilgisi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venue details"
+          }
+        }
+      }
+    },
+    "Merak yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teaser"
+          }
+        }
+      }
+    },
+    "Mesafe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance"
+          }
+        }
+      }
+    },
+    "Mesaj": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message"
           }
         }
       }
@@ -1410,6 +3093,39 @@
         }
       }
     },
+    "Mezuniyet çıkartması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graduation sticker"
+          }
+        }
+      }
+    },
+    "Modern": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modern"
+          }
+        }
+      }
+    },
+    "Mono etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mono label"
+          }
+        }
+      }
+    },
     "Montaj • %lld sahne": {
       "extractionState": "manual",
       "localizations": {
@@ -1417,6 +3133,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Montage • %lld scenes"
+          }
+        }
+      }
+    },
+    "Motto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motto"
           }
         }
       }
@@ -1443,6 +3170,83 @@
         }
       }
     },
+    "Ne zaman": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When"
+          }
+        }
+      }
+    },
+    "Nerede": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where"
+          }
+        }
+      }
+    },
+    "Nereden başlasın": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start from"
+          }
+        }
+      }
+    },
+    "Not": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note"
+          }
+        }
+      }
+    },
+    "Ofis adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agency name"
+          }
+        }
+      }
+    },
+    "Okul ve bölüm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "School and major"
+          }
+        }
+      }
+    },
+    "Okunuş": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronunciation"
+          }
+        }
+      }
+    },
     "Oluşturduğun videolar burada birikir": {
       "extractionState": "manual",
       "localizations": {
@@ -1450,6 +3254,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "Videos you create show up here"
+          }
+        }
+      }
+    },
+    "Oran:": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ratio:"
+          }
+        }
+      }
+    },
+    "Orta sahne başlığı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Middle scene title"
+          }
+        }
+      }
+    },
+    "Orta sahne notu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Middle scene note"
           }
         }
       }
@@ -1505,6 +3342,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap to choose a track"
+          }
+        }
+      }
+    },
+    "Pasta çıkartması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cake sticker"
+          }
+        }
+      }
+    },
+    "Pati çıkartması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paw sticker"
           }
         }
       }
@@ -1586,6 +3445,28 @@
         }
       }
     },
+    "Randevu bilgisi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Booking info"
+          }
+        }
+      }
+    },
+    "Rehber başlığı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guide title"
+          }
+        }
+      }
+    },
     "Renk": {
       "extractionState": "manual",
       "localizations": {
@@ -1593,6 +3474,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Color"
+          }
+        }
+      }
+    },
+    "Renk %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color %@"
+          }
+        }
+      }
+    },
+    "Renk tonunun adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shade name"
           }
         }
       }
@@ -1608,6 +3511,28 @@
         }
       }
     },
+    "Rozet numarası": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Badge number"
+          }
+        }
+      }
+    },
+    "Rulo bilgisi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roll info"
+          }
+        }
+      }
+    },
     "Saat": {
       "extractionState": "manual",
       "localizations": {
@@ -1615,6 +3540,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Time"
+          }
+        }
+      }
+    },
+    "Salon adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salon name"
           }
         }
       }
@@ -1696,6 +3632,17 @@
         }
       }
     },
+    "Sezon": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Season"
+          }
+        }
+      }
+    },
     "Seçtiğin videolardan biri okunamadı. Farklı bir klip dener misin?": {
       "extractionState": "manual",
       "localizations": {
@@ -1718,6 +3665,182 @@
         }
       }
     },
+    "Sinematik etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinematic label"
+          }
+        }
+      }
+    },
+    "Slogan": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tagline"
+          }
+        }
+      }
+    },
+    "Sonra başlığı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After title"
+          }
+        }
+      }
+    },
+    "Sonra etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After label"
+          }
+        }
+      }
+    },
+    "Soru": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Question"
+          }
+        }
+      }
+    },
+    "Soru etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Question label"
+          }
+        }
+      }
+    },
+    "Soru yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Question text"
+          }
+        }
+      }
+    },
+    "Stil": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Style"
+          }
+        }
+      }
+    },
+    "Stok notu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stock note"
+          }
+        }
+      }
+    },
+    "Stüdyo başlığı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studio title"
+          }
+        }
+      }
+    },
+    "Stüdyo notu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studio note"
+          }
+        }
+      }
+    },
+    "Stüdyo üst yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Studio kicker"
+          }
+        }
+      }
+    },
+    "Süre": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duration"
+          }
+        }
+      }
+    },
+    "Süre değeri": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time value"
+          }
+        }
+      }
+    },
+    "Süre etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time label"
+          }
+        }
+      }
+    },
+    "Sürükleyerek kadrajla, iki parmakla yakınlaştır": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag to frame, pinch to zoom"
+          }
+        }
+      }
+    },
     "Sürüm %@": {
       "extractionState": "manual",
       "localizations": {
@@ -1725,6 +3848,61 @@
           "stringUnit": {
             "state": "translated",
             "value": "Version %@"
+          }
+        }
+      }
+    },
+    "Sıfırla": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
+          }
+        }
+      }
+    },
+    "Sınav adı ve tarihi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exam name and date"
+          }
+        }
+      }
+    },
+    "Sıra": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Order"
+          }
+        }
+      }
+    },
+    "Tabak açıklaması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plate caption"
+          }
+        }
+      }
+    },
+    "Tabak etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plate label"
           }
         }
       }
@@ -1740,6 +3918,28 @@
         }
       }
     },
+    "Tanım": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Definition"
+          }
+        }
+      }
+    },
+    "Tanım etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Definition label"
+          }
+        }
+      }
+    },
     "Tarih": {
       "extractionState": "manual",
       "localizations": {
@@ -1747,6 +3947,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Date"
+          }
+        }
+      }
+    },
+    "Tarih damgası": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date stamp"
+          }
+        }
+      }
+    },
+    "Taslağı sil": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete draft"
           }
         }
       }
@@ -1769,6 +3991,83 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try again"
+          }
+        }
+      }
+    },
+    "Telefon": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phone"
+          }
+        }
+      }
+    },
+    "Tempo değeri": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pace value"
+          }
+        }
+      }
+    },
+    "Tempo etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pace label"
+          }
+        }
+      }
+    },
+    "Teslimat süresi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delivery time"
+          }
+        }
+      }
+    },
+    "Tükendi notu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sold-out note"
+          }
+        }
+      }
+    },
+    "Tükendi yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sold-out text"
+          }
+        }
+      }
+    },
+    "Tükendi üst yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sold-out kicker"
           }
         }
       }
@@ -2081,6 +4380,17 @@
         }
       }
     },
+    "Vintage etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vintage label"
+          }
+        }
+      }
+    },
     "Vurgu rengi": {
       "extractionState": "manual",
       "localizations": {
@@ -2092,6 +4402,28 @@
         }
       }
     },
+    "Vurucu alt yazı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impact subtitle"
+          }
+        }
+      }
+    },
+    "Vurucu başlık": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impact title"
+          }
+        }
+      }
+    },
     "YENİ": {
       "extractionState": "manual",
       "localizations": {
@@ -2099,6 +4431,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "NEW"
+          }
+        }
+      }
+    },
+    "Yalnız yazı · %lld sn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text only · %lld s"
           }
         }
       }
@@ -2125,6 +4468,17 @@
         }
       }
     },
+    "Yayın rozeti": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live badge"
+          }
+        }
+      }
+    },
     "Yayınlandığı gün erişim": {
       "extractionState": "manual",
       "localizations": {
@@ -2132,6 +4486,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Access the day they launch"
+          }
+        }
+      }
+    },
+    "Yayının konusu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Session topic"
           }
         }
       }
@@ -2147,6 +4512,39 @@
         }
       }
     },
+    "Yazı stili": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text style"
+          }
+        }
+      }
+    },
+    "Yazı tipi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Font"
+          }
+        }
+      }
+    },
+    "Yaş": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Age"
+          }
+        }
+      }
+    },
     "Yemek, indirim, emlak, kutlama… Hazır şablonlar arasından işine uyanı seç.": {
       "extractionState": "manual",
       "localizations": {
@@ -2158,6 +4556,17 @@
         }
       }
     },
+    "Yemeğin adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dish name"
+          }
+        }
+      }
+    },
     "Yeni fiyat": {
       "extractionState": "manual",
       "localizations": {
@@ -2165,6 +4574,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "New price"
+          }
+        }
+      }
+    },
+    "Yeni fiyat etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New price label"
           }
         }
       }
@@ -2191,6 +4611,72 @@
         }
       }
     },
+    "Yeniden stokta etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back-in-stock label"
+          }
+        }
+      }
+    },
+    "Yer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place"
+          }
+        }
+      }
+    },
+    "Yumuşak": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soft"
+          }
+        }
+      }
+    },
+    "Yüzük çıkartması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ring sticker"
+          }
+        }
+      }
+    },
+    "Yıl": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Year"
+          }
+        }
+      }
+    },
+    "Yıldız çıkartması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Star sticker"
+          }
+        }
+      }
+    },
     "Yıllık": {
       "extractionState": "manual",
       "localizations": {
@@ -2198,6 +4684,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yearly"
+          }
+        }
+      }
+    },
+    "Zaman kodu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timecode"
           }
         }
       }
@@ -2220,6 +4717,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "monthly"
+          }
+        }
+      }
+    },
+    "az önce": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "just now"
+          }
+        }
+      }
+    },
+    "renk": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "color"
           }
         }
       }
@@ -2268,6 +4787,28 @@
         }
       }
     },
+    "· ilk videon bizden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· first one’s on us"
+          }
+        }
+      }
+    },
+    "Çalışma saatleri": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening hours"
+          }
+        }
+      }
+    },
     "Çektiğin klibin sesi korunur": {
       "extractionState": "manual",
       "localizations": {
@@ -2279,6 +4820,17 @@
         }
       }
     },
+    "Çiçek çıkartması": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flower sticker"
+          }
+        }
+      }
+    },
     "Çok sakin": {
       "extractionState": "manual",
       "localizations": {
@@ -2286,6 +4838,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Very calm"
+          }
+        }
+      }
+    },
+    "Çıkartma": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sticker"
           }
         }
       }
@@ -2323,6 +4886,50 @@
         }
       }
     },
+    "Çıkış tarihi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Release date"
+          }
+        }
+      }
+    },
+    "Önce etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before label"
+          }
+        }
+      }
+    },
+    "Önce notu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before note"
+          }
+        }
+      }
+    },
+    "Önceki rekor": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous best"
+          }
+        }
+      }
+    },
     "Önizle": {
       "extractionState": "manual",
       "localizations": {
@@ -2345,6 +4952,61 @@
         }
       }
     },
+    "Önizleme yenileniyor…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refreshing preview…"
+          }
+        }
+      }
+    },
+    "Önizlemeyi yenile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh preview"
+          }
+        }
+      }
+    },
+    "Örnek cümle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Example sentence"
+          }
+        }
+      }
+    },
+    "Örnek etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Example label"
+          }
+        }
+      }
+    },
+    "Örnek metin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sample text"
+          }
+        }
+      }
+    },
     "Özellik %lld": {
       "extractionState": "manual",
       "localizations": {
@@ -2352,6 +5014,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Feature %lld"
+          }
+        }
+      }
+    },
+    "Özet satırı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summary line"
+          }
+        }
+      }
+    },
+    "Öğrenci adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Student name"
           }
         }
       }
@@ -2389,6 +5073,28 @@
         }
       }
     },
+    "Ürün adı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Product name"
+          }
+        }
+      }
+    },
+    "Ürün fiyatı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Product price"
+          }
+        }
+      }
+    },
     "Üst etiket": {
       "extractionState": "manual",
       "localizations": {
@@ -2411,6 +5117,61 @@
         }
       }
     },
+    "İddialı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bold"
+          }
+        }
+      }
+    },
+    "İftar etiketi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iftar label"
+          }
+        }
+      }
+    },
+    "İftar saati": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iftar time"
+          }
+        }
+      }
+    },
+    "İlan bilgisi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listing details"
+          }
+        }
+      }
+    },
+    "İleri al": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move later"
+          }
+        }
+      }
+    },
     "İlk videon filigransız": {
       "extractionState": "manual",
       "localizations": {
@@ -2418,6 +5179,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your first video has no watermark"
+          }
+        }
+      }
+    },
+    "İlk videon hazır": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your first video is ready"
+          }
+        }
+      }
+    },
+    "İmza": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signature"
+          }
+        }
+      }
+    },
+    "İmza yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-off"
+          }
+        }
+      }
+    },
+    "İndirim oranı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discount"
           }
         }
       }
@@ -2440,6 +5245,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
+          }
+        }
+      }
+    },
+    "İpucu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip"
           }
         }
       }
@@ -2484,6 +5300,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "You can add any song after uploading to Instagram or TikTok"
+          }
+        }
+      }
+    },
+    "Şablon": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Template"
           }
         }
       }
@@ -2598,6 +5425,17 @@
         }
       }
     },
+    "Şablonun kendi boyutuna göre. Uzun metin kutuya sığması için otomatik küçülür; büyütmek için metni kısalt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relative to the template’s own size. Long text shrinks automatically to fit; shorten it to make it bigger."
+          }
+        }
+      }
+    },
     "Şablonun kendi rengi": {
       "extractionState": "manual",
       "localizations": {
@@ -2609,6 +5447,28 @@
         }
       }
     },
+    "Şablonun rengi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Template color"
+          }
+        }
+      }
+    },
+    "Şablonun stiline dön": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset to template style"
+          }
+        }
+      }
+    },
     "Şablonun tüm vurgu renkleri birlikte değişir": {
       "extractionState": "manual",
       "localizations": {
@@ -2616,6 +5476,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Every accent in the template changes together"
+          }
+        }
+      }
+    },
+    "Şarkı sözü": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyric"
+          }
+        }
+      }
+    },
+    "Şerit yazısı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banner text"
           }
         }
       }

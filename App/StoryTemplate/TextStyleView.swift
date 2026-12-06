@@ -108,7 +108,7 @@ struct TextStyleView: View {
     private var sizeSection: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                sectionTitle("Boyut")
+                sectionTitle(String(localized: "Boyut"))
                 Spacer()
                 Text("%\(Int((style.scale * 100).rounded()))")
                     .font(.system(size: 12, design: .monospaced))
@@ -124,7 +124,7 @@ struct TextStyleView: View {
                 Image(systemName: "textformat.size.larger")
                     .foregroundStyle(.white.opacity(0.5))
             }
-            Text("Şablonun tasarladığı boyuta göre. Metin kutuya sığmazsa motor ayrıca küçültür.")
+            Text("Şablonun kendi boyutuna göre. Uzun metin kutuya sığması için otomatik küçülür; büyütmek için metni kısalt.")
                 .font(.system(size: 11))
                 .foregroundStyle(.white.opacity(0.4))
         }
@@ -134,7 +134,7 @@ struct TextStyleView: View {
 
     private var colorSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            sectionTitle("Renk")
+            sectionTitle(String(localized: "Renk"))
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
                     swatch(nil, hex: templateColorHex)
@@ -173,7 +173,7 @@ struct TextStyleView: View {
 
     private var fontSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            sectionTitle("Yazı tipi")
+            sectionTitle(String(localized: "Yazı tipi"))
             HStack(spacing: 8) {
                 fontChip(nil, title: String(localized: "Şablon"), name: templateFontName)
                 ForEach(TextFontFamily.allCases, id: \.self) { family in

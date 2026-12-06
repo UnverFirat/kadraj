@@ -229,7 +229,7 @@ struct ClipSettingsView: View {
     private var trimSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                sectionTitle("Nereden başlasın")
+                sectionTitle(String(localized: "Nereden başlasın"))
                 Spacer()
                 Text(Self.timeLabel(start) + " → " + Self.timeLabel(start + usedSeconds))
                     .font(.system(size: 11, design: .monospaced))
@@ -328,7 +328,7 @@ struct ClipSettingsView: View {
 
     private var speedSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            sectionTitle("Hız")
+            sectionTitle(String(localized: "Hız"))
             HStack(spacing: 6) {
                 ForEach(EditorView.speedChoices, id: \.self) { value in
                     let selected = abs(speed - value) < 0.001
@@ -359,10 +359,12 @@ struct ClipSettingsView: View {
     @ViewBuilder private var orderSection: some View {
         if totalSlots > 1, onMoveEarlier != nil || onMoveLater != nil {
             VStack(alignment: .leading, spacing: 8) {
-                sectionTitle("Sıra")
+                sectionTitle(String(localized: "Sıra"))
                 HStack(spacing: 10) {
-                    orderButton("Geri al", icon: "arrow.left", action: onMoveEarlier)
-                    orderButton("İleri al", icon: "arrow.right", action: onMoveLater)
+                    orderButton(String(localized: "Geri al"), icon: "arrow.left",
+                                action: onMoveEarlier)
+                    orderButton(String(localized: "İleri al"), icon: "arrow.right",
+                                action: onMoveLater)
                 }
                 Text("Klip \(displayIndex) / \(totalSlots) — medyayla birlikte kadrajı, başlangıcı ve hızı da taşınır")
                     .font(.system(size: 11))
