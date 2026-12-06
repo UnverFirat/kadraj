@@ -1079,14 +1079,11 @@ struct EditorView: View {
     @ViewBuilder private var stage: some View {
         switch flow.phase {
         case .exporting(let progress):
-            VStack(spacing: 16) {
-                renderProgress(progress, title: "Video oluşturuluyor")
-                // Uzun süren bir işten çıkış yolu her zaman görünür olmalı.
-                Button("İptal") { flow.cancel() }
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(.white.opacity(0.75))
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // Uzun süren bir işten çıkış yolu her zaman görünür olmalı: "İptal"
+            // ilerlemeyle AYNI koyu panelin içinde (bkz. renderProgress).
+            renderProgress(progress, title: String(localized: "Video oluşturuluyor"),
+                           onCancel: { flow.cancel() })
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .failed(let message):
             VStack(spacing: 12) {
                 Image(systemName: "exclamationmark.triangle")
@@ -1134,7 +1131,7 @@ struct EditorView: View {
                 }
             } else if case .exporting(let progress) = preview.phase {
                 // İLK render: gösterilecek bir video yok, ilerleme göster.
-                renderProgress(progress, title: "Önizleme hazırlanıyor")
+                renderProgress(progress, title: String(localized: "Önizleme hazırlanıyor"))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 ZStack {
@@ -1372,18 +1369,48 @@ struct EditorView: View {
 
     /// Sahne alanı 9:16 sabittir; ilerleme/hata içerikleri de o kadrajı
     /// DOLDURMALI, yoksa çerçeve içeriğe göre büzülüp düzen zıplıyor.
-    private func renderProgress(_ progress: Double, title: String) -> some View {
-        VStack(spacing: 16) {
+    ///
+    /// KOYU PANEL: beyaz yazı doğrudan şablonun zemin rengine basılıyordu;
+    /// krem ve açık pembe şablonlarda ilerleme de "İptal" de okunmuyordu.
+    /// Panel kendi zeminini getirir, şablonun rengi ne olursa olsun kontrast
+    /// aynı kalır. Kadrajı doldurmak yine ÇAĞIRANIN işi (`.frame(max…)`).
+    ///
+    /// `title` çağıran tarafından yerelleştirilmiş gelir: araya gömülen düz
+    /// bir `String` kataloğa hiç uğramıyordu (İngilizce arayüzde Türkçe).
+    private func renderProgress(_ progress: Double, title: String,
+                                onCancel: (() -> Void)? = nil) -> some View {
+        VStack(spacing: 14) {
             ProgressView(value: progress)
                 .progressViewStyle(.linear)
                 .tint(Color(hex: tintHex))
-                .frame(width: 180)
+                .frame(maxWidth: 180)
             // Yüzde biçimi dile göre değişiyor ("%39" / "39%") — formatter
             // bunu locale'den alsın.
             Text("\(title)… \(progress.formatted(.percent.precision(.fractionLength(0))))")
                 .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(.white.opacity(0.9))
+                .monospacedDigit()
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
+                // Sabit genişlik: yüzde bir basamaktan ikiye geçerken panel
+                // genişleyip daralmasın.
+                .frame(maxWidth: 200)
+            if let onCancel {
+                Button(action: onCancel) {
+                    Text("İptal")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(.white)
+                        // 44 pt: düğme küçük bir yazıydı, parmakla zor tutuluyordu.
+                        .frame(minWidth: 120, minHeight: 44)
+                        .background(.white.opacity(0.16), in: Capsule())
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+            }
         }
+        .padding(.horizontal, 16).padding(.vertical, 16)
+        .background(.black.opacity(0.6), in: RoundedRectangle(cornerRadius: 14))
+        // Dar sahnede (küçük telefon) panel kenara yapışmasın.
+        .padding(.horizontal, 10)
     }
 
     /// Döngüye alınmış oynatıcı.
