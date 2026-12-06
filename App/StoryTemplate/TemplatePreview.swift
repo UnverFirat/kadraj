@@ -13,7 +13,15 @@ import TemplateKit
 /// Sınırlar: animasyon yok, tek bir "poster anı" çizilir (o anda sahnede olan
 /// katmanlar). Gerçek çıktı her zaman `TemplateExporter`'dan gelir; bu yalnız
 /// hızlı bir temsil.
+///
+/// İstisna METİN: metin katmanları motorun kendi `TextRasterizer`'ıyla çizilir
+/// (font, satır kırma, auto-shrink, vurgu plakası export'la TEK yerleşim).
+/// SwiftUI `Text` ile yaklaşık çizim, kullanıcıya export'ta olmayan bir yazı
+/// gösteriyordu ve iyi stil ayarlarını geri aldırıyordu.
 struct TemplatePreview: View {
+    /// Metin görüntüsünün piksel yoğunluğu (ekran scale'i) — keskinlik için.
+    @Environment(\.displayScale) private var displayScale
+
     let template: Template
     var texts: [String: String] = [:]
     /// Katman id -> kullanıcının metin stili (boyut/renk/yazı tipi).
@@ -111,23 +119,21 @@ struct TemplatePreview: View {
         case .text(let content):
             let value = resolvedText(layer: layer, content: content)
             let style = textStyles[layer.id] ?? TextStyleOverride()
-            Text(value)
-                .font(font(for: content, style: style, canvas: canvas))
-                .tracking(canvas.height * content.letterSpacing)
-                .foregroundStyle(style.colorHex.map { Color(hex: $0) }
-                                 ?? color(content.colorRole))
-                .multilineTextAlignment(alignment(content.alignment))
-                .lineLimit(max(content.maxLines, 4))
-                .minimumScaleFactor(0.4)
-                .padding(.horizontal, content.highlightColorRole == nil ? 0 : canvas.width * 0.015)
-                .background {
-                    if let highlight = content.highlightColorRole {
-                        RoundedRectangle(cornerRadius: canvas.height * 0.004)
-                            .fill(color(highlight))
-                    }
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity,
-                       alignment: frameAlignment(content.alignment))
+            if value.isEmpty {
+                // Motor boş metinde hiçbir şey çizmez (vurgu plakası dahil);
+                // SwiftUI yoluna düşmek boş bir plaka bırakırdı.
+                Color.clear
+            } else if let image = engineTextImage(value, content: content, style: style,
+                                                  layer: layer, canvas: canvas) {
+                // Görüntü kutu boyutunda üretildi ve çerçeve de kutu: germe yok
+                // (motordaki `contentsGravity = .resize` ile aynı yerleşim).
+                // Etiket: VoiceOver metni eskisi gibi okuyabilsin.
+                Image(image, scale: 1, label: Text(value))
+                    .resizable()
+                    .interpolation(.high)
+            } else {
+                fallbackText(value, content: content, style: style, canvas: canvas)
+            }
 
         case .mediaSlot(let slot):
             mediaView(slot: slot,
@@ -215,7 +221,102 @@ struct TemplatePreview: View {
 
     private func resolvedText(layer: Layer, content: TextContent) -> String {
         let raw = texts[layer.id] ?? content.default.resolved(languageCode: AppLanguage.code)
-        return content.allCaps ? raw.uppercased(with: Locale(identifier: "tr_TR")) : raw
+        // Motorla AYNI locale (`Locale.current`): sabit tr_TR, İngilizce
+        // cihazda "mini"yi önizlemede "MİNİ", export'ta "MINI" yapıyordu.
+        return content.allCaps ? raw.uppercased(with: Locale.current) : raw
+    }
+
+    // MARK: - Metin (motorun rasterizer'ı)
+
+    /// Motorun nokta dönüşümlerini (`rect` / `points` / `color`) AYNEN kullanmak
+    /// için bağlam.
+    ///
+    /// Yerleşim önizleme boyutunda DEĞİL, export kanvasının nokta uzayında
+    /// yapılır; yalnız piksel yoğunluğu önizlemeye göre seçilir. Neden:
+    /// rasterizer'ın auto-shrink tabanı (8 pt) ve satır payı (+2 pt) mutlak
+    /// noktadır — ~500 pt'lik sahnede 10 pt'ye düşen bir font neredeyse hiç
+    /// küçülemez ve metin kırpılır, oysa 1920'lik export'ta aynı metin sığana
+    /// kadar küçülür. Aynı uzayda yerleşince satır kırılması da birebir çıkar.
+    private func engineContext(for canvas: CGSize) -> RenderContext {
+        var layout = CGSize(width: template.canvas.width, height: template.canvas.height)
+        if layout.width <= 0 || layout.height <= 0 {
+            layout = canvas
+        } else if abs(canvas.width / canvas.height - layout.width / layout.height) > 0.01 {
+            // Önizleme şablonla aynı oranda değilse kutu, ekrandaki çerçevenin
+            // oranını korusun; yoksa görüntü yatayda gerilir.
+            layout.width = canvas.width * layout.height / canvas.height
+        }
+        return RenderContext(
+            canvasSize: layout,
+            // Yerleşim noktası başına piksel: çıkan bitmap tam olarak
+            // (önizleme kutusu x ekran scale'i) piksel olur.
+            displayScale: displayScale * canvas.height / layout.height,
+            // Metin dönüşümleri süreyi okumuyor; montaj zaman çizelgesini
+            // her tuş vuruşunda boşuna kurmayalım.
+            duration: 0,
+            // Motorun palet çözümü + "Renk" sekmesinin vurgu override'ı
+            // (export'ta `edits.paletteOverride`).
+            palette: template.resolvedPalette(
+                override: accentOverride.map { ["accent": $0] }))
+    }
+
+    /// Metni motorun `TextRasterizer`'ıyla çizer. Spec,
+    /// `TemplateLayerBuilder.configureText` ile aynı alanlardan kurulur; biri
+    /// değişirse öbürü de değişmeli.
+    ///
+    /// Okunabilirlik hapı (`scrimColor`) YOK: hangi metnin hap alacağına motor
+    /// `legibilityScrimTargets` ile karar veriyor ve o public değil. Tahmin
+    /// etmek yanlış hap riskini taşır (bkz. oradaki gerekçe), bu yüzden boş.
+    private func engineTextImage(_ value: String, content: TextContent,
+                                 style: TextStyleOverride, layer: Layer,
+                                 canvas: CGSize) -> CGImage? {
+        guard canvas.width > 0, canvas.height > 0, displayScale > 0 else { return nil }
+        let context = engineContext(for: canvas)
+        // Motordaki eksik-rol yedeği (`resolvedColor`): yarı gri.
+        let missingRole = CGColor(gray: 0.5, alpha: 1)
+
+        let fontName = TextFontFamily.from(style.fontFamily)?
+            .postScriptName(preservingWeightOf: content.font.name) ?? content.font.name
+        let textColor = style.colorHex.flatMap(RGBAColor.init(hex:))?.cgColor
+            ?? context.color(content.colorRole)
+            ?? missingRole
+        let highlight = content.highlightColorRole.map { context.color($0) ?? missingRole }
+
+        let spec = TextRasterizer.Spec(
+            text: value,
+            fontName: fontName,
+            fontSize: context.points(content.font.size)
+                * TextStyleOverride.clampScale(style.scale),
+            color: textColor,
+            alignment: content.alignment,
+            kern: context.points(content.letterSpacing),
+            size: context.rect(layer.frame).size,
+            scale: context.displayScale,
+            highlightColor: highlight)
+        return EngineTextCache.image(for: spec)
+    }
+
+    /// Rasterize başarısız olursa eski SwiftUI yolu — yaklaşık ama kart ya da
+    /// sahne metinsiz kalmaz.
+    private func fallbackText(_ value: String, content: TextContent,
+                              style: TextStyleOverride, canvas: CGSize) -> some View {
+        Text(value)
+            .font(font(for: content, style: style, canvas: canvas))
+            .tracking(canvas.height * content.letterSpacing)
+            .foregroundStyle(style.colorHex.map { Color(hex: $0) }
+                             ?? color(content.colorRole))
+            .multilineTextAlignment(alignment(content.alignment))
+            .lineLimit(max(content.maxLines, 4))
+            .minimumScaleFactor(0.4)
+            .padding(.horizontal, content.highlightColorRole == nil ? 0 : canvas.width * 0.015)
+            .background {
+                if let highlight = content.highlightColorRole {
+                    RoundedRectangle(cornerRadius: canvas.height * 0.004)
+                        .fill(color(highlight))
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity,
+                   alignment: frameAlignment(content.alignment))
     }
 
     private func color(_ role: String) -> Color {
@@ -225,8 +326,9 @@ struct TemplatePreview: View {
         return Color(hex: template.palette[role] ?? "#00000000")
     }
 
-    /// Metin fontu: kullanıcı bir aile seçtiyse motorla AYNI PostScript adı
-    /// (bulunamazsa sistem fontuna düşer), yoksa şablonun tasarımı.
+    /// YALNIZ `fallbackText` için. Metin fontu: kullanıcı bir aile seçtiyse
+    /// motorla AYNI PostScript adı (bulunamazsa sistem fontuna düşer), yoksa
+    /// şablonun tasarımına yakın bir sistem fontu.
     private func font(for content: TextContent, style: TextStyleOverride,
                      canvas: CGSize) -> Font {
         let size = canvas.height * content.font.size * TextStyleOverride.clampScale(style.scale)
@@ -279,6 +381,52 @@ struct TemplatePreview: View {
         case "diagonal": return .bottomTrailing
         default: return .bottom
         }
+    }
+}
+
+/// Rasterize edilmiş metin görüntülerinin küçük belleği.
+///
+/// Neden: editör önizlemesi her tuş vuruşunda, galeri her kaydırmada yeniden
+/// çizilir; değişmeyen metin kutularını `body` içinde tekrar tekrar CoreText'e
+/// vermek boşa iş. Anahtar, çıktıyı belirleyen HER alanı taşır — biri eksik
+/// kalırsa stil değişikliği ekrana yansımaz. Senkron: metin geç belirmesin.
+private enum EngineTextCache {
+    private static let cache: NSCache<NSString, CGImage> = {
+        let cache = NSCache<NSString, CGImage>()
+        cache.countLimit = 300
+        // Yazarken her harf yeni bir anahtar üretir; eskileri bellek dolmadan
+        // düşsün diye bayt sınırı da var.
+        cache.totalCostLimit = 48 * 1024 * 1024
+        return cache
+    }()
+
+    static func image(for spec: TextRasterizer.Spec) -> CGImage? {
+        let key = self.key(for: spec)
+        if let hit = cache.object(forKey: key) { return hit }
+        guard let image = TextRasterizer.rasterize(spec) else { return nil }
+        cache.setObject(image, forKey: key, cost: image.bytesPerRow * image.height)
+        return image
+    }
+
+    private static func key(for spec: TextRasterizer.Spec) -> NSString {
+        let parts: [String] = [
+            spec.fontName,
+            "\(spec.fontSize)",
+            "\(spec.kern)",
+            spec.alignment.rawValue,
+            "\(spec.size.width)x\(spec.size.height)",
+            "\(spec.scale)",
+            colorKey(spec.color),
+            spec.highlightColor.map(colorKey) ?? "-",
+            spec.scrimColor.map(colorKey) ?? "-",
+            // Metin SONDA: içinde ayraç geçse bile önceki alanlarla karışmaz.
+            spec.text
+        ]
+        return parts.joined(separator: "\u{1F}") as NSString
+    }
+
+    private static func colorKey(_ color: CGColor) -> String {
+        (color.components ?? []).map { "\($0)" }.joined(separator: ",")
     }
 }
 
