@@ -93,6 +93,8 @@ struct EditorView: View {
     /// hissi veriyor).
     @State private var restoredDraft = false
     @FocusState private var focusedField: String?
+    /// Alan başına sayaç: artınca o alan yeniden kurulur (bkz. binding(for:)).
+    @State private var fieldEpoch: [String: Int] = [:]
 
     enum Sheet: Identifiable {
         /// Galeri seçici: hangi slottan başlanacağı, medya türü ve kaç medya
@@ -180,8 +182,18 @@ struct EditorView: View {
                     // Metin sekmesine geçerken panel büyüyor; sahne bu yüzden
                     // küçülüyor. Zıplamasın diye animasyonlu.
                     .animation(.easeInOut(duration: 0.22), value: panel)
-                actionBar
+                // YAZARKEN ALT ÇUBUK GİZLENİR. Klavye açıkken ekranın yarısı
+                // gidiyor; filigran hapı ve "Video Oluştur" kalan yeri yiyip
+                // alanları tek satıra eziyordu, klavyenin "Bitti" düğmesi de
+                // tam üstüne biniyordu. Boşalan yer panele geçer
+                // (bkz. panelHeight).
+                if focusedField == nil {
+                    actionBar
+                        .transition(.opacity)
+                }
             }
+            // Gizle/göster ve panelin büyümesi zıplamasın.
+            .animation(.easeInOut(duration: 0.2), value: focusedField == nil)
             .frame(width: geo.size.width, height: geo.size.height)
         }
         .background(Color.black.ignoresSafeArea())
@@ -532,7 +544,10 @@ struct EditorView: View {
         let base: CGFloat = available < 620 ? 148 : 182
         guard panel == .text, editableTextKeys.count > 2 else { return base }
         let wanted = base + CGFloat(min(editableTextKeys.count - 2, 4)) * 46
-        return min(wanted, max(base, available * 0.40))
+        // Yazarken alt çubuk gizli (bkz. body): onun bıraktığı yer sahneye
+        // değil alanlara gitsin, yoksa klavyenin üstünde tek satır kalıyor.
+        let share: CGFloat = focusedField == nil ? 0.40 : 0.58
+        return min(wanted, max(base, available * share))
     }
 
     /// Geçici klasördeki export'u kalıcı kütüphaneye alır ve kalıcı dosyayı verir.
@@ -841,6 +856,7 @@ struct EditorView: View {
             panelEmpty(icon: "textformat",
                        message: String(localized: "Bu şablonda düzenlenecek metin yok"))
         } else {
+            ScrollViewReader { proxy in
             ScrollView {
                 // Başlıklar liste başına BİR KEZ: `fieldLabels` tüm alanları
                 // birlikte çözüyor, satır satır sormak onu her satırda baştan
@@ -878,22 +894,53 @@ struct EditorView: View {
                                 .accessibilityLabel(Text("Yazı stili"))
                             }
                             TextField(placeholder(for: key), text: binding(for: key), axis: .vertical)
+                                // bkz. binding(for:) — return sonrası tazeleme.
+                                .id(fieldEpoch[key, default: 0])
                                 .lineLimit(1...3)
                                 .textFieldStyle(.plain)
                                 .font(.system(size: 16, weight: .medium))
                                 .foregroundStyle(.white)
                                 .focused($focusedField, equals: key)
                                 .submitLabel(.done)
+                                // Fiyat/telefon alanı rakam sayfasında açılır
+                                // ve orada kalır; harf klavyesi her boşluktan
+                                // sonra harflere dönüyordu. Otomatik düzeltme
+                                // de "0532"yi kelime sanmasın.
+                                .keyboardType(Self.isNumericField(key) ? .numbersAndPunctuation : .default)
+                                .autocorrectionDisabled(Self.isNumericField(key))
                                 .padding(.horizontal, 12).padding(.vertical, 10)
                                 .background(.white.opacity(focusedField == key ? 0.14 : 0.08),
                                             in: RoundedRectangle(cornerRadius: 10))
                         }
+                        // `scrollTo` hedefi (bkz. aşağıdaki onChange).
+                        .id(key)
                     }
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 8)
             }
             .scrollDismissesKeyboard(.interactively)
+            // Klavyenin "Bitti" düğmesi listenin sağ alt köşesinde yüzüyor;
+            // son alan onun altında kalmasın diye yazarken alttan pay bırakılır.
+            .contentMargins(.bottom, focusedField == nil ? 0 : 64, for: .scrollContent)
+            // Odaklanan alan TAMAMEN görünsün. İki kez kaydırılır: klavye
+            // zaten açıkken alandan alana geçiş hemen, ilk odakta ise klavye
+            // ve panel yüksekliği oturduktan sonra — erken kaydırma eski
+            // (kısa) panele göre hesaplanıp alanı yarım bırakıyordu.
+            .onChange(of: focusedField) { _, key in
+                guard let key else { return }
+                withAnimation(.easeInOut(duration: 0.2)) {
+                    proxy.scrollTo(key, anchor: .center)
+                }
+                Task { @MainActor in
+                    try? await Task.sleep(nanoseconds: 350_000_000)
+                    guard focusedField == key else { return }
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        proxy.scrollTo(key, anchor: .center)
+                    }
+                }
+            }
+            }
         }
     }
 
@@ -1741,7 +1788,10 @@ struct EditorView: View {
     private func styleBadgeText(_ key: String) -> String {
         guard let style = textStyles[key] else { return String(localized: "Stil") }
         var parts: [String] = []
-        if style.scale != 1 { parts.append("%\(Int((style.scale * 100).rounded()))") }
+        if style.scale != 1 {
+            // Yüzde işaretinin yeri dile bağlı ("%120" / "120%").
+            parts.append(String(localized: "%\(Int((style.scale * 100).rounded()))"))
+        }
         if style.colorHex != nil { parts.append(String(localized: "renk")) }
         if let family = TextFontFamily.from(style.fontFamily) {
             parts.append(TextStyleView.title(for: family))
@@ -1802,13 +1852,93 @@ struct EditorView: View {
     private func binding(for key: String) -> Binding<String> {
         Binding(get: { texts[key] ?? "" },
                 set: { newValue in
+                    let previous = texts[key] ?? ""
                     texts[key] = newValue
                     // Metin her tuşta yeniden render EDİLMEZ (her karakterde
                     // saniyeler süren bir render kabul edilemez); önizleme
                     // bayat işaretlenir, kullanıcı hazır olunca yeniler.
                     // Statik poster ise anında güncellenir.
                     markDirty()
+                    // RETURN "BİTTİ" DEMEK. Alan `axis: .vertical` olduğu için
+                    // tuş satır sonu ekliyordu; motor da satırı sığdırmak için
+                    // başlığı küçücük yapıyordu. Düzeltme BİR SONRAKİ turda
+                    // yazılır: aynı turda geri alınan değer state'i hiç
+                    // değiştirmez, alan da ekrandaki satır sonunu bırakmaz.
+                    let edit = Self.removingAddedLineBreaks(from: newValue, previous: previous)
+                    guard edit.text != newValue else { return }
+                    Task { @MainActor in
+                        // Arada yeni bir tuş geldiyse onu ezme.
+                        if texts[key] == newValue { texts[key] = edit.text }
+                        guard edit.endsEditing else { return }
+                        if focusedField == key { focusedField = nil }
+                        // Alan YENİDEN KURULUR. Odağı kalkan çok satırlı alan,
+                        // metni temizlense de satır sonlu hâlinin yüksekliğini
+                        // tutuyordu (içerik tek satır, kutu iki); beklemek
+                        // düzeltmedi, kimliği değiştirmek düzeltiyor.
+                        fieldEpoch[key, default: 0] += 1
+                    }
                 })
+    }
+
+    /// Bir düzenlemenin EKLEDİĞİ satır sonlarını ayıklar.
+    ///
+    /// YALNIZ EKLENEN KISIM: 43 şablon varsayılanı satır sonuyla geliyor
+    /// ("HERKESİN\nKONUŞTUĞU\nO HİKAYE") ve bunlar tasarımın parçası. Metnin
+    /// tamamını süzmek, kullanıcı tek harf değiştirdiğinde o kırılımları da
+    /// silerdi. Eski ve yeni metnin ortak başı/sonu atılır, kalan orta parça
+    /// bu tuşun (ya da yapıştırmanın) getirdiğidir.
+    ///
+    /// - Sonda tek satır sonu: return tuşu → atılır, düzenleme biter.
+    /// - Diğer satır sonları (çok satırlı yapıştırma): boşluğa çevrilir.
+    private static func removingAddedLineBreaks(from new: String, previous old: String)
+        -> (text: String, endsEditing: Bool) {
+        guard new.contains(where: { $0.isNewline }) else { return (new, false) }
+        let oldChars = Array(old)
+        let newChars = Array(new)
+        let limit = min(oldChars.count, newChars.count)
+        var prefix = 0
+        while prefix < limit, oldChars[prefix] == newChars[prefix] { prefix += 1 }
+        var suffix = 0
+        while suffix < limit - prefix,
+              oldChars[oldChars.count - 1 - suffix] == newChars[newChars.count - 1 - suffix] {
+            suffix += 1
+        }
+        let added = Array(newChars[prefix..<(newChars.count - suffix)])
+        let breakCount = added.filter { $0.isNewline }.count
+        guard breakCount > 0 else { return (new, false) }
+        // Yalnız return: seçili metin varsa onu da silme, eski hâl kalsın.
+        if added.count == 1 { return (old, true) }
+
+        let head = String(newChars[0..<prefix])
+        let tail = String(newChars[(newChars.count - suffix)...])
+        // Otomatik düzeltme + return tek değişiklik olarak gelebiliyor
+        // ("teh" → "the\n"): sondaki tek satır sonu yine return sayılır.
+        if breakCount == 1, let last = added.last, last.isNewline {
+            return (head + String(added.dropLast()) + tail, true)
+        }
+        var cleaned = ""
+        var lastWasBreak = false
+        for character in added {
+            if character.isNewline {
+                if !lastWasBreak { cleaned.append(" ") }
+                lastWasBreak = true
+            } else {
+                cleaned.append(character)
+                lastWasBreak = false
+            }
+        }
+        return (head + cleaned + tail, false)
+    }
+
+    /// Fiyat ya da telefon taşıyan alanların id parçaları.
+    private static let numericIDSegments: Set<String> = ["price", "fiyat", "phone", "telefon", "tel"]
+
+    /// Alan fiyat/telefon mu? Katman id'sinin PARÇALARINA bakılır ("drink0-price"
+    /// → drink, price), ham alt dizgiye değil: "title", "hotel" ve "telegram"
+    /// içinde de "tel" geçiyor.
+    private static func isNumericField(_ key: String) -> Bool {
+        let segments = key.lowercased().split(whereSeparator: { !$0.isLetter })
+        return segments.contains { numericIDSegments.contains(String($0)) }
     }
 }
 
