@@ -965,8 +965,8 @@ struct EditorView: View {
                                 // ve orada kalır; harf klavyesi her boşluktan
                                 // sonra harflere dönüyordu. Otomatik düzeltme
                                 // de "0532"yi kelime sanmasın.
-                                .keyboardType(Self.isNumericField(key) ? .numbersAndPunctuation : .default)
-                                .autocorrectionDisabled(Self.isNumericField(key))
+                                .keyboardType(isNumericField(key) ? .numbersAndPunctuation : .default)
+                                .autocorrectionDisabled(isNumericField(key))
                                 .padding(.horizontal, 12).padding(.vertical, 10)
                                 .background(.white.opacity(focusedField == key ? 0.14 : 0.08),
                                             in: RoundedRectangle(cornerRadius: 10))
@@ -1458,7 +1458,9 @@ struct EditorView: View {
                     .modifier(StageBadge())
             }
             .buttonStyle(.plain)
-        } else if let first = templateSlots.first {
+        // YAZARKEN GİZLİ: klavye açıkken sahne küçülüyor, hap ve altındaki
+        // satır sahneye sığmayıp dışına taşıyordu. Klavye kapanınca geri gelir.
+        } else if focusedField == nil, let first = templateSlots.first {
             VStack(spacing: 8) {
                 Button {
                     Haptics.tap()
@@ -1999,12 +2001,25 @@ struct EditorView: View {
     /// Fiyat ya da telefon taşıyan alanların id parçaları.
     private static let numericIDSegments: Set<String> = ["price", "fiyat", "phone", "telefon", "tel"]
 
+    /// Sayısal bir varsayılan metinde rakam ve boşluk dışında izin verilenler.
+    private static let numericPunctuation: Set<Character> = [
+        "₺", "$", "€", "%", "+", "-", ".", ",", ":", "/", "(", ")",
+    ]
+
     /// Alan fiyat/telefon mu? Katman id'sinin PARÇALARINA bakılır ("drink0-price"
     /// → drink, price), ham alt dizgiye değil: "title", "hotel" ve "telegram"
     /// içinde de "tel" geçiyor.
-    private static func isNumericField(_ key: String) -> Bool {
+    ///
+    /// Id kuralı sayısal alanların çoğunu kaçırıyordu ("num1", "percent",
+    /// "value2"…), bu yüzden şablonun VARSAYILAN metnine de bakılır (o anki
+    /// dilde): yalnız rakam, boşluk ve fiyat/saat işaretlerinden oluşuyorsa
+    /// alan sayısaldır. Kullanıcının o ana kadar yazdığına bakılmaz — klavye
+    /// yazarken tür değiştirmesin.
+    private func isNumericField(_ key: String) -> Bool {
         let segments = key.lowercased().split(whereSeparator: { !$0.isLetter })
-        return segments.contains { numericIDSegments.contains(String($0)) }
+        if segments.contains(where: { Self.numericIDSegments.contains(String($0)) }) { return true }
+        guard let text = project.texts[key], text.contains(where: \.isNumber) else { return false }
+        return text.allSatisfy { $0.isNumber || $0.isWhitespace || Self.numericPunctuation.contains($0) }
     }
 }
 
