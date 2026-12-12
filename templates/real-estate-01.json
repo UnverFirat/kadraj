@@ -203,6 +203,7 @@
         {
           "id": "pill0",
           "type": "shape",
+          "hideWhenEmpty": "spec0",
           "colorRole": "accent",
           "frame": {
             "x": 0.22,
@@ -261,6 +262,7 @@
         {
           "id": "pill1",
           "type": "shape",
+          "hideWhenEmpty": "spec1",
           "colorRole": "accent",
           "frame": {
             "x": 0.5,
@@ -319,6 +321,7 @@
         {
           "id": "pill2",
           "type": "shape",
+          "hideWhenEmpty": "spec2",
           "colorRole": "accent",
           "frame": {
             "x": 0.78,

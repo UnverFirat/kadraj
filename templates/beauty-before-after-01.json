@@ -105,6 +105,7 @@
             }
           ],
           "type": "shape",
+          "hideWhenEmpty": "a-label",
           "colorRole": "surface",
           "cornerRadius": 0.044
         },
@@ -272,6 +273,7 @@
             }
           ],
           "type": "shape",
+          "hideWhenEmpty": "b-label",
           "colorRole": "accent",
           "cornerRadius": 0.044
         },

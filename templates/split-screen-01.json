@@ -104,6 +104,7 @@
         {
           "id": "pill-top",
           "type": "shape",
+          "hideWhenEmpty": "label-top",
           "colorRole": "accent",
           "mask": "rect",
           "cornerRadius": 0.03,
@@ -163,6 +164,7 @@
         {
           "id": "pill-bottom",
           "type": "shape",
+          "hideWhenEmpty": "label-bottom",
           "colorRole": "surface",
           "mask": "rect",
           "cornerRadius": 0.03,

@@ -102,6 +102,7 @@
             }
           ],
           "type": "shape",
+          "hideWhenEmpty": "time0",
           "colorRole": "surface",
           "cornerRadius": 0.031
         },
@@ -252,6 +253,7 @@
             }
           ],
           "type": "shape",
+          "hideWhenEmpty": "time1",
           "colorRole": "surface",
           "cornerRadius": 0.031
         },
@@ -402,6 +404,7 @@
             }
           ],
           "type": "shape",
+          "hideWhenEmpty": "time2",
           "colorRole": "surface",
           "cornerRadius": 0.031
         },
@@ -552,6 +555,7 @@
             }
           ],
           "type": "shape",
+          "hideWhenEmpty": "time3",
           "colorRole": "surface",
           "cornerRadius": 0.031
         },

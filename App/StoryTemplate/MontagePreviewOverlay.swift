@@ -27,6 +27,8 @@ struct MontagePreviewOverlay: View {
 
     private var overlayLayers: [Layer] {
         // Video slotları hariç grafik/metin katmanları, mutlak zamanlı.
+        // Metni boşalmış `hideWhenEmpty` şekilleri motorun listesinden zaten
+        // düşmüş gelir (Template.isHiddenByEmptyText) — burada ayrı kural yok.
         var edits = UserEdits(textOverrides: texts)
         for i in 0..<8 { edits.slots[i] = SlotAssignment(assetIdentifier: "x", kind: .video) }
         return template.flattenedLayersForRender(edits: edits)

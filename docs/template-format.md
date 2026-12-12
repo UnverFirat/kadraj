@@ -109,6 +109,12 @@ skaler değerler gibi).
 "şeffaftan koyuya" scrim'ler bununla yazılır — düz renkli scrim şeridi kadrajı
 sert bir bantla kesiyordu, metin okunurluğu için gradient tercih edin.
 
+`hideWhenEmpty` (opsiyonel) — bir `text` katmanının `id`'si. O metin (kullanıcının
+yazdığı, yoksa varsayılanı) boş ya da yalnız boşluksa şekil çizilmez: rozet, hap,
+etiket gibi tek bir metni taşıyan şekiller için. Kural tek yerde
+(`Template.isHiddenByEmptyText`); export, editör önizlemesi ve poster aracı onu
+kullanır. Python üreticide `shape(..., hide_when_empty="badge-text")`.
+
 ### `mediaSlot`
 ```json
 { "type": "mediaSlot", "slotIndex": 0, "media": "photoOrVideo",
@@ -400,3 +406,4 @@ taslak kaydı bunun serialize'ıdır.
    `duration` zorunlu.
 7. Sahneli (v2) şablon: `schemaVersion ≥ 2`; en az 1 sahne; sahne süresi > 0;
    geçiş süresi `0 ≤ d ≤ min(iki komşu sahne)/2`; sahne başına ≤ 4 video slotu.
+8. `shape.hideWhenEmpty` var olan bir `text` katmanını gösteriyor.

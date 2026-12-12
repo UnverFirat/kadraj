@@ -271,6 +271,7 @@
         }
       ],
       "type": "shape",
+      "hideWhenEmpty": "age",
       "colorRole": "accent",
       "mask": "circle"
     },

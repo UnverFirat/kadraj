@@ -235,6 +235,7 @@
             }
           ],
           "type": "shape",
+          "hideWhenEmpty": "show-chip-text",
           "colorRole": "accent",
           "cornerRadius": 0.036
         },

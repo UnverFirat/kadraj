@@ -205,6 +205,7 @@
         }
       ],
       "type": "shape",
+      "hideWhenEmpty": "eta-text",
       "colorRole": "accent",
       "cornerRadius": 0.039
     },

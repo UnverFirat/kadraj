@@ -81,6 +81,7 @@
         }
       ],
       "type": "shape",
+      "hideWhenEmpty": "badge-num",
       "colorRole": "accent",
       "mask": "circle"
     },

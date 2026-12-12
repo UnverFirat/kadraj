@@ -258,6 +258,7 @@
             }
           ],
           "type": "shape",
+          "hideWhenEmpty": "back-label",
           "colorRole": "accent",
           "cornerRadius": 0.0475
         },

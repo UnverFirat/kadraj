@@ -28,6 +28,7 @@
     {
       "id": "new-pill",
       "type": "shape",
+      "hideWhenEmpty": "new-text",
       "colorRole": "accent",
       "mask": "rect",
       "cornerRadius": 0.02,
@@ -187,6 +188,7 @@
     {
       "id": "cta-pill",
       "type": "shape",
+      "hideWhenEmpty": "cta-text",
       "colorRole": "accent",
       "mask": "rect",
       "cornerRadius": 0.03,

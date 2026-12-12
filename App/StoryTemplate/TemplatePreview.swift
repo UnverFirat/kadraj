@@ -103,7 +103,11 @@ struct TemplatePreview: View {
                 return time >= w.start && time <= w.end
             }
         }
-        return result
+        // Metni silinmiş rozetin hapı: motorla AYNI kural (export'ta da yok).
+        return result.filter {
+            !template.isHiddenByEmptyText($0, textOverrides: texts,
+                                          languageCode: AppLanguage.code)
+        }
     }
 
     // MARK: - Katman çizimi

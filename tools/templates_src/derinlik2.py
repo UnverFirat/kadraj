@@ -350,7 +350,7 @@ def challenge():
                    anims=[slide_in("right", 0.04, 0.5)]))
 
     t.add(shape("cta-chip", "accent", y=0.875, w=0.68, h=0.09, radius=0.045,
-                start=1.2, anims=[pop(1.08, 0.5)]))
+                start=1.2, anims=[pop(1.08, 0.5)], hide_when_empty="cta"))
     t.add(text("cta", "cta", "1 EYLÜL'DE BAŞLIYOR", "STARTS SEPTEMBER 1", 0.03,
                y=0.875, w=0.64, h=0.055, font="AvenirNext-Heavy",
                role="textOnAccent", caps=True, tracking=0.008,
@@ -424,7 +424,7 @@ def style_tip():
     t.add(scrim("scrim-top", direction="up", y=0.14, h=0.28))
     t.add(scrim("scrim-bottom", y=0.76, h=0.48))
     t.add(shape("badge", "accent", x=0.855, y=0.115, w=0.15, h=0.0844,
-                mask="circle", start=0.3, anims=[pop(1.15, 0.5)]))
+                mask="circle", start=0.3, anims=[pop(1.15, 0.5)], hide_when_empty="badge-num"))
     t.add(text("badge-num", "tipNumber", "04", "04", 0.032,
                x=0.855, y=0.115, w=0.13, h=0.05, font="AvenirNext-Heavy",
                role="textOnAccent", start=0.45, anims=[fade_in(0.35)]))
@@ -507,7 +507,8 @@ def accessory():
                 filter="warm", intensity=0.35,
                 anims=[fade_in(0.6), ken_burns(6.5, zoom=1.09, direction="left")]))
     t.add(shape("badge", "accent", x=0.755, y=0.225, w=0.30, h=0.072,
-                radius=0.036, rotation=-8, start=0.7, anims=[bounce(0.6)]))
+                radius=0.036, rotation=-8, start=0.7, anims=[bounce(0.6)],
+                hide_when_empty="badge-text"))
     t.add(text("badge-text", "badge", "EL YAPIMI", "HANDMADE", 0.026,
                x=0.755, y=0.225, w=0.28, h=0.045, font="AvenirNext-Heavy",
                role="textOnAccent", caps=True, tracking=0.008, rotation=-8,
@@ -563,7 +564,7 @@ def restock():
     back.add(scrim("back-scrim-top", direction="up", y=0.20, h=0.40))
     back.add(scrim("back-scrim", y=0.78, h=0.44))
     back.add(shape("back-chip", "accent", y=0.145, w=0.66, h=0.095, radius=0.0475,
-                   start=0.2, anims=[pop(1.12, 0.5)]))
+                   start=0.2, anims=[pop(1.12, 0.5)], hide_when_empty="back-label"))
     back.add(text("back-label", "backLabel", "YENİDEN STOKTA", "BACK IN STOCK", 0.032,
                   y=0.145, w=0.62, h=0.055, font="AvenirNext-Heavy",
                   role="textOnAccent", caps=True, tracking=0.01,

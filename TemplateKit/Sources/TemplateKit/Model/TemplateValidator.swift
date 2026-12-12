@@ -16,6 +16,7 @@ public enum TemplateValidationError: Error, Equatable, CustomStringConvertible {
     case invalidSceneDuration(sceneID: String)
     case invalidTransition(sceneID: String)
     case tooManyVideoSlotsInScene(sceneID: String)
+    case unknownHideWhenEmptyTarget(layerID: String, target: String)
 
     public var description: String {
         switch self {
@@ -49,6 +50,8 @@ public enum TemplateValidationError: Error, Equatable, CustomStringConvertible {
             return "Scene '\(sceneID)' transition must satisfy 0 <= duration <= half of both adjacent scenes"
         case .tooManyVideoSlotsInScene(let sceneID):
             return "Scene '\(sceneID)' exceeds 4 simultaneous video-capable slots"
+        case .unknownHideWhenEmptyTarget(let layerID, let target):
+            return "Layer '\(layerID)' hideWhenEmpty points to '\(target)', which is not a text layer"
         }
     }
 }
@@ -144,6 +147,17 @@ public enum TemplateValidator {
             // Sahnesiz şablonlar CoreAnimationTool yolunda render edilir (v1 kısıtı).
             guard videoCapableSlots <= 1 else {
                 throw TemplateValidationError.multipleVideoSlots
+            }
+        }
+
+        // `hideWhenEmpty` bir METİN katmanını göstermeli. Yanlış yazılmış bir
+        // id motorda sessizce "hiç gizleme"ye düşerdi; burada yakalanır.
+        for layer in (template.scenes ?? []).flatMap(\.layers) + template.layers {
+            guard case .shape(let shape) = layer.content,
+                  let target = shape.hideWhenEmpty else { continue }
+            guard template.textContent(id: target) != nil else {
+                throw TemplateValidationError.unknownHideWhenEmptyTarget(layerID: layer.id,
+                                                                         target: target)
             }
         }
     }

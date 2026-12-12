@@ -116,6 +116,7 @@
         }
       ],
       "type": "shape",
+      "hideWhenEmpty": "badge-text",
       "colorRole": "textPrimary",
       "mask": "circle"
     },
@@ -141,6 +142,7 @@
         }
       ],
       "type": "shape",
+      "hideWhenEmpty": "badge-text",
       "colorRole": "accent",
       "mask": "circle"
     },

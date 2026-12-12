@@ -209,6 +209,7 @@
             }
           ],
           "type": "shape",
+          "hideWhenEmpty": "brand",
           "colorRole": "surface",
           "cornerRadius": 0.0475
         },
@@ -269,6 +270,7 @@
             }
           ],
           "type": "shape",
+          "hideWhenEmpty": "season",
           "colorRole": "background",
           "cornerRadius": 0.0275
         },

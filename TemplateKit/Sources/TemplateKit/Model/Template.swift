@@ -138,14 +138,23 @@ public struct Template: Codable, Equatable, Sendable, Identifiable {
     /// foto) HARİÇ tutulur — onlar 1. geçişte montaj videosuna yakılır (kolaj +
     /// geçiş). Global `layers` en üste (sona) eklenir. Sahnesiz şablonlarda
     /// `layers` olduğu gibi döner.
+    ///
+    /// Metni boşalmış `hideWhenEmpty` şekilleri listeye HİÇ girmez (bkz.
+    /// `isHiddenByEmptyText`) — export, montaj bindirmesi ve okunabilirlik
+    /// kuralı aynı listeyi okur.
     public func flattenedLayersForRender(edits: UserEdits) -> [Layer] {
-        guard let scenes, !scenes.isEmpty else { return Layer.bindingPlatesToLabels(layers) }
+        let visible: ([Layer]) -> [Layer] = { layers in
+            layers.filter { !self.isHiddenByEmptyText($0, textOverrides: edits.textOverrides) }
+        }
+        guard let scenes, !scenes.isEmpty else {
+            return Layer.bindingPlatesToLabels(visible(layers))
+        }
         let timeline = MontageTimeline(scenes: scenes)
         var result: [Layer] = []
         for window in timeline.windows {
             // Plaka/etiket eşleşmesi SAHNE İÇİNDE aranır: farklı sahnelerin
             // katmanları aynı kadrajda olsa bile aynı nesne değildir.
-            for var layer in Layer.bindingPlatesToLabels(scenes[window.index].layers) {
+            for var layer in Layer.bindingPlatesToLabels(visible(scenes[window.index].layers)) {
                 // Montaj sahnelerindeki her medya slotu 1. geçişe gider; burada
                 // yalnız grafik/metin katmanları bırakılır.
                 if case .mediaSlot = layer.content { continue }
@@ -155,8 +164,43 @@ public struct Template: Codable, Equatable, Sendable, Identifiable {
                 result.append(layer)
             }
         }
-        result.append(contentsOf: Layer.bindingPlatesToLabels(layers))
+        result.append(contentsOf: Layer.bindingPlatesToLabels(visible(layers)))
         return result
+    }
+
+    /// `hideWhenEmpty` kuralının TEK yeri: bu katman, bağlı olduğu metin boş
+    /// (ya da yalnız boşluk) olduğu için çizilmemeli mi?
+    ///
+    /// Metin, ekrana çıkacağı gibi çözülür: kullanıcının yazdığı (override),
+    /// yoksa şablonun varsayılanı. Bağlı metin şablonda yoksa (validator bunu
+    /// yükleme anında reddeder) şekil ÇİZİLİR — şüphede tasarım korunur.
+    ///
+    /// Motor (`flattenedLayersForRender`) ve editörün durağan önizlemesi
+    /// (`TemplatePreview`) bunu çağırır; ikisi ayrı kural tutarsa önizleme ile
+    /// export yeniden ayrışır.
+    public func isHiddenByEmptyText(_ layer: Layer,
+                                    textOverrides: [String: String],
+                                    languageCode: String? = nil) -> Bool {
+        guard case .shape(let shape) = layer.content,
+              let textID = shape.hideWhenEmpty else { return false }
+        let resolved: String
+        if let override = textOverrides[textID] {
+            resolved = override
+        } else if let text = textContent(id: textID) {
+            resolved = text.default.resolved(languageCode: languageCode)
+        } else {
+            return false
+        }
+        return resolved.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    /// Şablonun herhangi bir yerindeki (sahneler + global) metin katmanı.
+    /// Katman id'leri TÜM şablonda benzersizdir (validator).
+    func textContent(id: String) -> TextContent? {
+        for layer in (scenes ?? []).flatMap(\.layers) + layers where layer.id == id {
+            if case .text(let text) = layer.content { return text }
+        }
+        return nil
     }
 
     /// TABAN VİDEOYA yakılmış kullanıcı medyasının kadrajda durduğu
@@ -645,20 +689,35 @@ public struct ShapeContent: Codable, Equatable, Sendable {
     public var cornerRadius: Double
     /// Varsa düz rengin yerine doğrusal geçiş çizilir.
     public var gradient: GradientSpec?
+    /// Bir METİN katmanının id'si: o metin boş ya da yalnız boşluksa bu şekil
+    /// ÇİZİLMEZ. JSON anahtarı: "hideWhenEmpty".
+    ///
+    /// Rozet/hap/çip gibi yalnız bir metni taşımak için var olan şekiller
+    /// içindir: kullanıcı rozetin yazısını silince export'ta boş turuncu bir
+    /// hap kalıyordu (`daily-special-01`). Bağ AÇIKÇA yazılır, sezgiyle
+    /// çıkarılmaz — yazısız da dekor olarak anlamlı bir şekil (bant, kart,
+    /// madde imi) metni silinince kaybolmamalı. Kuralın tek yeri:
+    /// `Template.isHiddenByEmptyText`.
+    public var hideWhenEmpty: String?
 
-    public init(colorRole: String, cornerRadius: Double = 0, gradient: GradientSpec? = nil) {
+    public init(colorRole: String, cornerRadius: Double = 0, gradient: GradientSpec? = nil,
+                hideWhenEmpty: String? = nil) {
         self.colorRole = colorRole
         self.cornerRadius = cornerRadius
         self.gradient = gradient
+        self.hideWhenEmpty = hideWhenEmpty
     }
 
-    private enum CodingKeys: String, CodingKey { case colorRole, cornerRadius, gradient }
+    private enum CodingKeys: String, CodingKey {
+        case colorRole, cornerRadius, gradient, hideWhenEmpty
+    }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         colorRole = try c.decode(String.self, forKey: .colorRole)
         cornerRadius = try c.decodeIfPresent(Double.self, forKey: .cornerRadius) ?? 0
         gradient = try c.decodeIfPresent(GradientSpec.self, forKey: .gradient)
+        hideWhenEmpty = try c.decodeIfPresent(String.self, forKey: .hideWhenEmpty)
     }
 }
 

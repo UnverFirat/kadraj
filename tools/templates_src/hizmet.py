@@ -59,7 +59,7 @@ def beauty_before_after():
                 anims=[ken_burns(3.4, zoom=1.1, direction="up")]))
     a.add(scrim("a-scrim", direction="up"))
     a.add(shape("a-pill", "surface", y=0.135, w=0.36, h=0.088, radius=0.044,
-                start=0.2, anims=[pop(1.1, 0.5)]))
+                start=0.2, anims=[pop(1.1, 0.5)], hide_when_empty="a-label"))
     a.add(text("a-label", "beforeLabel", "ÖNCE", "BEFORE", 0.034,
                y=0.135, w=0.34, h=0.055, font="AvenirNext-Heavy",
                role="background", caps=True, tracking=0.012,
@@ -76,7 +76,7 @@ def beauty_before_after():
     b.add(scrim("b-scrim", direction="up"))
     b.add(scrim("b-scrim-bottom"))
     b.add(shape("b-pill", "accent", y=0.135, w=0.36, h=0.088, radius=0.044,
-                start=0.2, anims=[pop(1.12, 0.5)]))
+                start=0.2, anims=[pop(1.12, 0.5)], hide_when_empty="b-label"))
     b.add(text("b-label", "afterLabel", "SONRA", "AFTER", 0.034,
                y=0.135, w=0.34, h=0.055, font="AvenirNext-Heavy",
                role="textOnAccent", caps=True, tracking=0.012,
@@ -158,7 +158,7 @@ def gym_offer():
                 anims=[fade_in(0.5), ken_burns(6.0, zoom=1.14, direction="up")]))
     t.add(scrim())
     t.add(shape("badge", "accent", x=0.71, y=0.24, w=0.46, h=0.115, radius=0.057,
-                rotation=-9, start=0.45, anims=[bounce(0.65)]))
+                rotation=-9, start=0.45, anims=[bounce(0.65)], hide_when_empty="badge-text"))
     t.add(text("badge-text", "badge", "İLK AY\nÜCRETSİZ", "FIRST MONTH\nFREE", 0.032,
                x=0.71, y=0.24, w=0.42, h=0.095, font="AvenirNext-Heavy",
                role="textOnAccent", caps=True, lines=2, rotation=-9,
@@ -399,7 +399,7 @@ def for_rent():
     t.add(scrim("scrim-top", direction="up", y=0.13, h=0.26))
     t.add(scrim("scrim-bottom"))
     t.add(shape("badge", "accent", x=0.735, y=0.155, w=0.44, h=0.10, radius=0.05,
-                rotation=-6, start=0.4, anims=[pop(1.12, 0.5)]))
+                rotation=-6, start=0.4, anims=[pop(1.12, 0.5)], hide_when_empty="price"))
     t.add(text("price", "price", "₺18.500/ay", "$1,450/mo", 0.034,
                x=0.735, y=0.155, w=0.40, h=0.06, font="AvenirNext-Heavy",
                role="textOnAccent", rotation=-6, start=0.55,
@@ -534,7 +534,7 @@ def webinar_invite():
                y=0.765, w=0.7, h=0.035, font="AvenirNext-Regular",
                role="ink", start=1.05, anims=[fade_in(0.5)]))
     t.add(shape("cta-button", "accent", y=0.855, w=0.62, h=0.095, radius=0.047,
-                start=1.1, anims=[pop(1.08, 0.5)]))
+                start=1.1, anims=[pop(1.08, 0.5)], hide_when_empty="cta"))
     t.add(text("cta", "cta", "Ücretsiz Katıl", "Join Free", 0.032,
                y=0.855, w=0.58, h=0.055, font="AvenirNext-Heavy",
                role="textOnAccent", start=1.2, anims=[fade_in(0.4)]))
@@ -562,7 +562,7 @@ def team_hiring():
                caps=True, lines=2, start=0.6,
                anims=[slide_in("up", 0.05, 0.6)]))
     t.add(shape("chip", "accent", y=0.855, w=0.66, h=0.085, radius=0.042,
-                start=0.95, anims=[pop(1.1, 0.5)]))
+                start=0.95, anims=[pop(1.1, 0.5)], hide_when_empty="role"))
     t.add(text("role", "role", "Kıdemli Grafik Tasarımcı", "Senior Graphic Designer", 0.028,
                y=0.855, w=0.62, h=0.05, font="AvenirNext-Bold",
                role="textOnAccent", start=1.1, anims=[fade_in(0.4)]))

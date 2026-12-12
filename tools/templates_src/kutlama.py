@@ -369,14 +369,14 @@ def outfit_grid():
                            ken_burns(6.0, zoom=1.06,
                                      direction=["up", "down", "left", "right"][i])]))
     s.add(shape("brand-chip", "surface", y=0.5, w=0.56, h=0.095, radius=0.0475,
-                start=0.55, anims=[pop(1.07, 0.5)]))
+                start=0.55, anims=[pop(1.07, 0.5)], hide_when_empty="brand"))
     s.add(text("brand", "brand", "ATÖLYE ON İKİ", "STUDIO TWELVE", 0.032,
                y=0.5, w=0.52, h=0.06, font="Archivo-SemiBold",
                role="background", caps=True, tracking=0.012,
                start=0.7, anims=[fade_in(0.4)]))
     s.add(shape("season-chip", "background", y=0.588, w=0.34, h=0.055,
                 radius=0.0275, opacity=0.9,
-                start=0.85, anims=[scale_in(0.85, 0.45)]))
+                start=0.85, anims=[scale_in(0.85, 0.45)], hide_when_empty="season"))
     s.add(text("season", "season", "SONBAHAR 26", "FALL 26", 0.024,
                y=0.588, w=0.32, h=0.04, font="AvenirNext-DemiBold",
                role="textPrimary", caps=True, tracking=0.014,
@@ -408,13 +408,14 @@ def try_on():
         s.add(scrim(f"fit{i}-scrim-top", direction="up", y=0.11, h=0.22))
         s.add(scrim(f"fit{i}-scrim", direction="down", y=0.80, h=0.40))
         s.add(shape(f"fit{i}-label-chip", "surface", x=0.22, y=0.14, w=0.30, h=0.065,
-                    radius=0.0325, anims=[scale_in(0.8, 0.3)]))
+                    radius=0.0325, anims=[scale_in(0.8, 0.3)], hide_when_empty=f"fit{i}-label"))
         s.add(text(f"fit{i}-label", "fitLabel", tr_label, en_label, 0.024,
                    x=0.22, y=0.14, w=0.28, h=0.045, font="AvenirNext-Heavy",
                    role="background", caps=True, tracking=0.008,
                    start=0.12, anims=[fade_in(0.25)]))
         s.add(shape(f"fit{i}-price-chip", "accent", x=0.78, y=0.14, w=0.28, h=0.075,
-                    radius=0.0375, rotation=-7, start=0.15, anims=[pop(1.15, 0.35)]))
+                    radius=0.0375, rotation=-7, start=0.15, anims=[pop(1.15, 0.35)],
+                    hide_when_empty=f"fit{i}-price"))
         s.add(text(f"fit{i}-price", "fitPrice", tr_price, en_price, 0.034,
                    x=0.78, y=0.14, w=0.26, h=0.05, font="AvenirNext-Heavy",
                    role="textOnAccent", rotation=-7,
@@ -558,7 +559,7 @@ def gig_poster():
                role="textSecondary", caps=True, tracking=0.012,
                start=1.0, anims=[fade_in(0.6)]))
     t.add(shape("ticket-chip", "accent", y=0.885, w=0.84, h=0.085, radius=0.0425,
-                start=1.05, anims=[pop(1.06, 0.55)]))
+                start=1.05, anims=[pop(1.06, 0.55)], hide_when_empty="ticket"))
     t.add(text("ticket", "ticket", "BİLETLER TÜKENMEK ÜZERE", "TICKETS SELLING FAST",
                0.026, y=0.885, w=0.80, h=0.05, font="AvenirNext-Heavy",
                role="textOnAccent", caps=True, tracking=0.01,

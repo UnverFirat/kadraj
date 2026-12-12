@@ -136,6 +136,7 @@
     {
       "id": "badge-pill",
       "type": "shape",
+      "hideWhenEmpty": "badge-text",
       "colorRole": "accent",
       "mask": "rect",
       "cornerRadius": 0.04,

@@ -154,6 +154,7 @@
         }
       ],
       "type": "shape",
+      "hideWhenEmpty": "badge-text",
       "colorRole": "accent",
       "mask": "circle"
     },

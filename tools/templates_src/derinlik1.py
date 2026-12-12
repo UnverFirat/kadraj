@@ -203,7 +203,8 @@ def student_work():
     t.add(scrim("scrim-top", direction="up", y=0.13, h=0.26))
     t.add(scrim("scrim-bottom"))
     t.add(shape("badge", "accent", x=0.71, y=0.115, w=0.50, h=0.082,
-                radius=0.041, start=0.35, anims=[slide_in("left", 0.06, 0.55)]))
+                radius=0.041, start=0.35, anims=[slide_in("left", 0.06, 0.55)],
+                hide_when_empty="badge-text"))
     t.add(text("badge-text", "badge", "GRAFİK TASARIM KURSU", "GRAPHIC DESIGN COURSE",
                0.021, x=0.71, y=0.115, w=0.47, h=0.04, font="AvenirNext-Heavy",
                role="textOnAccent", caps=True, tracking=0.006,
@@ -409,7 +410,7 @@ def new_listing():
     t.add(shape("card", "surface", y=0.50, w=0.88, h=0.82, radius=0.024,
                 anims=[scale_in(0.94, 0.6)]))
     t.add(shape("tag", "accent", x=0.255, y=0.155, w=0.28, h=0.062,
-                radius=0.031, start=0.3, anims=[pop(1.1, 0.5)]))
+                radius=0.031, start=0.3, anims=[pop(1.1, 0.5)], hide_when_empty="tag-text"))
     t.add(text("tag-text", "tag", "YENİ İLAN", "NEW LISTING", 0.022,
                x=0.255, y=0.155, w=0.26, h=0.04, font="AvenirNext-Heavy",
                role="textOnAccent", caps=True, tracking=0.008,
@@ -596,7 +597,7 @@ def tour_dates():
         t.add(shape(f"line{i}", "textSecondary", y=y + 0.055, w=0.88, h=0.0018,
                     opacity=0.4, start=begin + 0.1, anims=[wipe("right", 0.5)]))
     t.add(shape("ticket-chip", "accent", y=0.885, w=0.80, h=0.085, radius=0.0425,
-                start=1.15, anims=[pop(1.07, 0.55)]))
+                start=1.15, anims=[pop(1.07, 0.55)], hide_when_empty="ticket"))
     t.add(text("ticket", "ticket", "BİLETLER SATIŞTA", "TICKETS ON SALE", 0.028,
                y=0.885, w=0.76, h=0.05, font="AvenirNext-Heavy",
                role="textOnAccent", caps=True, tracking=0.012,
@@ -652,7 +653,7 @@ def open_mic():
     t.add(scrim("scrim-top", direction="up", y=0.16, h=0.32))
     t.add(scrim("scrim-bottom"))
     t.add(shape("badge", "accent", x=0.70, y=0.20, w=0.50, h=0.11, radius=0.055,
-                rotation=-8, start=0.4, anims=[bounce(0.65)]))
+                rotation=-8, start=0.4, anims=[bounce(0.65)], hide_when_empty="badge-text"))
     t.add(text("badge-text", "badge", "SAHNE AÇIK", "OPEN MIC", 0.032,
                x=0.70, y=0.20, w=0.46, h=0.06, font="AvenirNext-Heavy",
                role="textOnAccent", caps=True, tracking=0.012, rotation=-8,

@@ -414,6 +414,7 @@
         }
       ],
       "type": "shape",
+      "hideWhenEmpty": "cta",
       "colorRole": "accent",
       "cornerRadius": 0.045
     },

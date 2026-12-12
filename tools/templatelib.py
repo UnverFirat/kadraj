@@ -267,9 +267,19 @@ def bg(role="background", layer_id="bg"):
 
 
 def shape(layer_id, role, x=0.5, y=0.5, w=1.0, h=1.0, radius=0.0, mask=None,
-          rotation=0, opacity=1.0, gradient=None, start=None, dur=None, anims=None):
+          rotation=0, opacity=1.0, gradient=None, start=None, dur=None, anims=None,
+          hide_when_empty=None):
+    """`hide_when_empty`: bir METİN katmanının id'si. Kullanıcı o metni silerse
+    şekil de çizilmez (JSON `hideWhenEmpty`, motorda
+    `Template.isHiddenByEmptyText`). YALNIZ o metni taşımak için var olan
+    rozet/hap/çip/etiket şekillerine ver; yazısız da dekor olarak anlamlı
+    şekillere (bant, kart, madde imi, numara noktası) VERME."""
     layer = _base(layer_id, x, y, w, h, rotation, opacity, start, dur, anims)
     layer["type"] = "shape"
+    # colorRole'dan ÖNCE: bu katmanların JSON'unda yalnız bu satır eklenir,
+    # komşu satırların virgülü değişmez.
+    if hide_when_empty:
+        layer["hideWhenEmpty"] = hide_when_empty
     layer["colorRole"] = role
     if radius:
         layer["cornerRadius"] = round(radius, 4)
@@ -721,6 +731,22 @@ def lint(doc, strict=True):
             check_layers(doc.get("layers", []), duration, "şablon", 1)
             if strict and not 3.0 <= duration <= 20.0:
                 e(f"{tid}: süre {duration} sn — hikâye videosu için 3–20 sn dışı")
+
+    # `hideWhenEmpty` bir METİN katmanını göstermeli (motorun
+    # `TemplateValidator`'ı da aynı kuralla şablonu reddeder). Yanlış id motorda
+    # sessizce "hiç gizleme"ye düşerdi — boş rozet hapı geri gelirdi.
+    all_layers = list(doc.get("layers", []))
+    for scene in scenes or []:
+        all_layers.extend(scene.get("layers", []))
+    text_ids = {l.get("id") for l in all_layers if l.get("type") == "text"}
+    for l in all_layers:
+        target = l.get("hideWhenEmpty")
+        if target is None:
+            continue
+        if l.get("type") != "shape":
+            e(f"{tid}/{l.get('id')}: hideWhenEmpty yalnız shape katmanında geçerli")
+        elif target not in text_ids:
+            e(f"{tid}/{l.get('id')}: hideWhenEmpty '{target}' bir metin katmanı değil")
 
     if slot_indexes and sorted(slot_indexes) != list(range(len(slot_indexes))):
         e(f"{tid}: slotIndex'ler 0'dan başlayıp ardışık olmalı "

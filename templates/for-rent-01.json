@@ -82,6 +82,7 @@
         }
       ],
       "type": "shape",
+      "hideWhenEmpty": "price",
       "colorRole": "accent",
       "cornerRadius": 0.05
     },

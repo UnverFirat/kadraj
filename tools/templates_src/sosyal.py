@@ -35,7 +35,7 @@ def day_in_life():
                     anims=[ken_burns(2.0, zoom=1.1, direction=direction)]))
         s.add(scrim(f"veil{i}"))
         s.add(shape(f"chip{i}", "surface", x=0.22, y=0.115, w=0.26, h=0.062,
-                    radius=0.031, anims=[pop(1.08, 0.45)]))
+                    radius=0.031, anims=[pop(1.08, 0.45)], hide_when_empty=f"time{i}"))
         s.add(text(f"time{i}", f"time{i}", clock, clock, 0.028,
                    x=0.22, y=0.115, w=0.24, h=0.05, font="AvenirNext-Heavy",
                    role="textPrimary", start=0.15, anims=[fade_in(0.35)]))
@@ -269,7 +269,7 @@ def pet_star():
     t.add(scrim("pet-veil"))
 
     t.add(shape("pet-badge", "accent", y=0.115, w=0.46, h=0.062, radius=0.031,
-                start=0.2, anims=[pop(1.08, 0.5)]))
+                start=0.2, anims=[pop(1.08, 0.5)], hide_when_empty="pet-badge-text"))
     t.add(text("pet-badge-text", "petBadge", "GÜNÜN YILDIZI", "STAR OF THE DAY",
                0.026, y=0.115, w=0.44, h=0.05, font="AvenirNext-Heavy",
                role="textOnAccent", caps=True, tracking=0.008,
@@ -459,7 +459,7 @@ def road_trip():
         s.add(scrim(f"r{i}-veil"))
         s.add(shape(f"r{i}-chip", "accent", x=0.32, y=0.79, w=0.48, h=0.062,
                     radius=0.031, start=0.15,
-                    anims=[slide_in("left", 0.08, 0.45)]))
+                    anims=[slide_in("left", 0.08, 0.45)], hide_when_empty=f"r{i}-tag"))
         s.add(text(f"r{i}-tag", f"tag{i}", ttr, ten, 0.024,
                    x=0.32, y=0.79, w=0.46, h=0.05, font="AvenirNext-Heavy",
                    role="textOnAccent", caps=True, tracking=0.008,
@@ -526,7 +526,7 @@ def birthday_wish():
                     start=0.4 + 0.08 * i, anims=[pop(1.3, 0.4)]))
 
     t.add(shape("age-badge", "accent", x=0.80, y=0.53, w=0.16, h=0.09,
-                mask="circle", start=0.9, anims=[bounce(0.6)]))
+                mask="circle", start=0.9, anims=[bounce(0.6)], hide_when_empty="age"))
     t.add(text("age", "age", "25", "25", 0.034,
                x=0.80, y=0.53, w=0.14, h=0.06, font="AvenirNext-Heavy",
                role="textOnAccent", start=1.05, anims=[fade_in(0.4)]))

@@ -47,6 +47,7 @@
     {
       "id": "badge-bg",
       "type": "shape",
+      "hideWhenEmpty": "badge",
       "colorRole": "accent",
       "frame": {
         "x": 0.74,
@@ -254,6 +255,7 @@
     {
       "id": "cta-pill",
       "type": "shape",
+      "hideWhenEmpty": "cta",
       "colorRole": "accent",
       "frame": {
         "x": 0.5,

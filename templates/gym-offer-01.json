@@ -63,6 +63,7 @@
         }
       ],
       "type": "shape",
+      "hideWhenEmpty": "badge-text",
       "colorRole": "accent",
       "cornerRadius": 0.057
     },

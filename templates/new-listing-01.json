@@ -93,6 +93,7 @@
         }
       ],
       "type": "shape",
+      "hideWhenEmpty": "tag-text",
       "colorRole": "accent",
       "cornerRadius": 0.031
     },

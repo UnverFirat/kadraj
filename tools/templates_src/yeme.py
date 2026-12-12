@@ -66,7 +66,7 @@ def daily_special():
     t.add(scrim("scrim-bottom", direction="down", y=0.75, h=0.5))
     t.add(shape("badge", "accent", x=0.27, y=0.175, w=0.38, h=0.10,
                 radius=0.05, rotation=-9, start=0.3,
-                anims=[bounce(0.7)]))
+                anims=[bounce(0.7)], hide_when_empty="badge-text"))
     t.add(text("badge-text", "badge", "GÜNÜN", "TODAY'S", 0.034,
                x=0.27, y=0.175, w=0.34, h=0.06, font="AvenirNext-Heavy",
                role="textOnAccent", caps=True, tracking=0.01, rotation=-9,
@@ -181,7 +181,7 @@ def food_delivery():
                role="textPrimary", tracking=0.006, start=0.8,
                anims=[slide_in("up", 0.04, 0.6)]))
     t.add(shape("eta", "accent", y=0.885, w=0.58, h=0.078, radius=0.039,
-                start=1.0, anims=[pop(1.08, 0.5)]))
+                start=1.0, anims=[pop(1.08, 0.5)], hide_when_empty="eta-text"))
     t.add(text("eta-text", "eta", "30 dakikada kapında", "At your door in 30 min",
                0.028, y=0.885, w=0.55, h=0.05, font="AvenirNext-Bold",
                role="textOnAccent", start=1.15, anims=[fade_in(0.4)]))
@@ -334,7 +334,7 @@ def flash_discount():
                role="textOnAccent", start=0.4,
                anims=[pop(1.14, 0.6), pulse(1.8, 1.03)]))
     t.add(shape("chip", "background", y=0.505, w=0.58, h=0.08, radius=0.04,
-                start=0.75, anims=[scale_in(0.88, 0.5)]))
+                start=0.75, anims=[scale_in(0.88, 0.5)], hide_when_empty="chip-text"))
     t.add(text("chip-text", "chip", "SADECE BUGÜN", "TODAY ONLY", 0.032,
                y=0.505, w=0.55, h=0.05, font="AvenirNext-Heavy",
                role="textPrimary", caps=True, tracking=0.012, start=0.9,
@@ -372,9 +372,9 @@ def bogo_offer():
                anims=[fade_in(0.6)]))
     t.add(shape("badge-ring", "textPrimary", y=0.5, w=0.44, h=0.2475,
                 mask="circle", opacity=0.9, start=0.5,
-                anims=[scale_in(0.7, 0.55)]))
+                anims=[scale_in(0.7, 0.55)], hide_when_empty="badge-text"))
     t.add(shape("badge", "accent", y=0.5, w=0.40, h=0.225, mask="circle",
-                start=0.6, anims=[pop(1.10, 0.5)]))
+                start=0.6, anims=[pop(1.10, 0.5)], hide_when_empty="badge-text"))
     t.add(text("badge-text", "badge", "2 AL\n1 ÖDE", "BUY 1\nGET 1", 0.048,
                y=0.5, w=0.34, h=0.13, font="AvenirNext-Heavy",
                role="textOnAccent", lines=2, caps=True, start=0.8,
@@ -484,7 +484,8 @@ def last_chance():
                    anims=[ken_burns(3.6, zoom=1.13, direction="left")]))
     show.add(scrim("show-scrim", direction="down", y=0.76, h=0.48))
     show.add(shape("show-chip", "accent", x=0.24, y=0.155, w=0.32, h=0.072,
-                   radius=0.036, start=0.25, anims=[slide_in("right", 0.06, 0.5)]))
+                   radius=0.036, start=0.25, anims=[slide_in("right", 0.06, 0.5)],
+                   hide_when_empty="show-chip-text"))
     show.add(text("show-chip-text", "showChip", "SON 24 SAAT", "24 HOURS LEFT",
                   0.024, x=0.24, y=0.155, w=0.30, h=0.045,
                   font="AvenirNext-Heavy", role="textOnAccent", caps=True,
@@ -518,7 +519,7 @@ def new_arrival():
                 filter="mono", intensity=0.25,
                 anims=[fade_in(0.6), ken_burns(6.0, zoom=1.09, direction="down")]))
     t.add(shape("badge", "accent", x=0.79, y=0.19, w=0.21, h=0.118,
-                mask="circle", start=0.7, anims=[pop(1.14, 0.5)]))
+                mask="circle", start=0.7, anims=[pop(1.14, 0.5)], hide_when_empty="badge-text"))
     t.add(text("badge-text", "badge", "YENİ", "NEW", 0.030,
                x=0.79, y=0.19, w=0.18, h=0.05, font="AvenirNext-Heavy",
                role="textOnAccent", caps=True, tracking=0.006, start=0.85,

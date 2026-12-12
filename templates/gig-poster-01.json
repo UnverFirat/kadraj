@@ -261,6 +261,7 @@
         }
       ],
       "type": "shape",
+      "hideWhenEmpty": "ticket",
       "colorRole": "accent",
       "cornerRadius": 0.0425
     },
