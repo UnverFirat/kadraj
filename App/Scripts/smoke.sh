@@ -86,7 +86,11 @@ fi
 # GERÇEK VİDEO yolu da test edilir: klip hızı (hızlandır/ağır çekim) yalnız
 # video slotunda çıkıyor ve montaj hattı (1. geçiş) yalnız videoyla sürülüyor.
 # Fotoğrafla koşan bir duman testi bu yolun tamamını ıskalıyordu.
-SOURCE_CLIP="tools/samples/sample-03-food.mp4"
+# Klip adı sabit DEĞİL: klipler gitignore'da ve kaynak fotoğraf eklendikçe
+# `NN` sırası kayıyor (sample-03-food → sample-26-food). Sabit ad yüzünden bu
+# adım aylarca sessizce hiç koşmadı; ilk bulunan yemek klibi alınır.
+SOURCE_CLIP="$(cd .. && ls tools/samples/sample-*-food.mp4 2>/dev/null | head -1)"
+SOURCE_CLIP="${SOURCE_CLIP:-tools/samples/sample-NN-food.mp4}"
 if [ -n "$CONTAINER" ] && [ -f "../$SOURCE_CLIP" ]; then
   cp "../$SOURCE_CLIP" "$CONTAINER/Documents/smoke-clip.mp4"
   CLIP="$CONTAINER/Documents/smoke-clip.mp4"
@@ -120,7 +124,7 @@ if [ -n "$CLIP" ]; then
     && ok "5 video slotlu montaj export edildi" || true
   shot "08-montaj-video"
 else
-  fail "test klibi hazırlanamadı (tools/samples/sample-03-food.mp4)"
+  fail "test klibi hazırlanamadı (tools/samples/sample-*-food.mp4 bulunamadı)"
 fi
 
 log "6/6 Videolarım + Ayarlar"

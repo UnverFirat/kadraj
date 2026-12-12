@@ -3,6 +3,7 @@ import TemplateKit
 import TemplateKitLottie
 import AVFoundation
 import CoreGraphics
+import CoreText
 import CoreImage
 import ImageIO
 import UniformTypeIdentifiers
