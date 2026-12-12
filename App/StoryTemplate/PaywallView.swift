@@ -193,9 +193,11 @@ struct PaywallView: View {
                                         .foregroundStyle(Color(hex: "#F2C14E"))
                                 }
                             }
-                            Text(Self.periodText(for: product))
-                                .font(.system(size: 12))
-                                .foregroundStyle(.white.opacity(0.55))
+                            if let note = Self.periodText(for: product) {
+                                Text(note)
+                                    .font(.system(size: 12))
+                                    .foregroundStyle(.white.opacity(0.55))
+                            }
                         }
                         Spacer()
                         VStack(alignment: .trailing, spacing: 2) {
@@ -331,16 +333,15 @@ struct PaywallView: View {
     /// Plan satırının ikinci satırı. Mağazadan gelen `periodText` MOTOR
     /// paketinde kuruluyor ve orada çeviri katalogu yok — metni burada,
     /// uygulamanın dilinde kuruyoruz (fiyatın kendisi mağazadan geldiği gibi).
-    private static func periodText(for product: SubscriptionProduct) -> String {
-        switch product.plan {
-        case .monthly:
-            return String(localized: "aylık")
-        case .yearly:
-            guard let perMonth = product.pricePerMonthText else {
-                return String(localized: "yıllık")
-            }
-            return String(localized: "yıllık · ayda \(perMonth)")
-        }
+    ///
+    /// DÖNEM BAŞLIKTA YAZIYOR ("Yıllık" / "Aylık"); burada tekrarlanınca
+    /// "Yıllık — yıllık · ayda ₺33" okunuyordu. Yalnız yeni bilgi kalır: yıllık
+    /// planın aylık karşılığı. Aylık planın ek satırı yok. Fiyat + dönem yine
+    /// açık: başlık + sağdaki fiyat + alttaki `Legal` metni ("₺… / yıl").
+    private static func periodText(for product: SubscriptionProduct) -> String? {
+        guard product.plan == .yearly, let perMonth = product.pricePerMonthText
+        else { return nil }
+        return String(localized: "ayda \(perMonth)")
     }
 
     /// Yıllık önce, aylık sonra.

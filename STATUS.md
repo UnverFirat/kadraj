@@ -1,18 +1,19 @@
 durum: geliştirme
-özet: Kadraj — yayın hazırlığı kodu commit edilip push edildi; sırada cihaz turu, GitHub Pages ve App Store Connect
+özet: Kadraj — panel 2 düzeltmeleri push edildi; sırada price-list-01 kararı, cihaz turu, GitHub Pages ve ASC
 güncelleme: 2026-12-12
 ad: Kadraj
 ---
 ## Nerede kaldık
-iOS native (SwiftUI + AVFoundation) şablonlu hikâye/reel video uygulaması. 127 şablon, TR+EN. Bundle id `com.fireflysoftware.kadraj`. 12 Aralık'ta yayın hazırlığı turu yapıldı: 27 maddelik plan `judge` ajanından geçti, kabul edilenler kodlandı, sekiz commit hâlinde `main`'e işlenip push edildi. Yayın derlemesi artık her zaman gerçek StoreKit kullanıyor (`Store.swift`); paywall'da fiyat yüklenemedi/tekrar dene, bekleyen satın alma ve deneme uygunluğu var; sonuç ekranından açılan paywall sonuç ekranına dönüyor ve Pro alınca "Filigransız yeniden oluştur" çıkıyor; Pro şablona bağlantı ve taslak yolu kilitli (`RootView.swift`). Arama tüm kategorilerde, İngilizce çoğullar, sayı klavyesi kapsamı, ücretsiz kullanıcıya aynı ruh halinde ücretsiz parça, önizlemede okunurluk gölgesi, 17 şablonun vitrin fotoğrafı (34 poster) düzeltildi. Doğrulama: `swift test` 154/154, Debug ve Release simulator derlemesi, `App/Scripts/smoke.sh` (montaj adımı dahil) geçti. Gerçek StoreKit yolları (satın alma hatası, onay bekleme, deneme uygunluğu) yalnız derlendi; ürün olmadığı için simulator'da denenemedi. Sahneli 79 şablonun gerçek çıktısı hâlâ cihazda görülmedi (`ExportFlow.swift:185`); macOS'ta uçtan uca montaj testi eklendi (`MontageExportTests`).
+iOS native (SwiftUI + AVFoundation) şablonlu hikâye/reel video uygulaması. 127 şablon, TR+EN. Bundle id `com.fireflysoftware.kadraj`. 12 Aralık'ta yayın hazırlığı turu yapıldı: 27 maddelik plan `judge` ajanından geçti, kabul edilenler kodlandı, sekiz commit hâlinde `main`'e işlenip push edildi. Yayın derlemesi artık her zaman gerçek StoreKit kullanıyor (`Store.swift`); paywall'da fiyat yüklenemedi/tekrar dene, bekleyen satın alma ve deneme uygunluğu var; sonuç ekranından açılan paywall sonuç ekranına dönüyor ve Pro alınca "Filigransız yeniden oluştur" çıkıyor; Pro şablona bağlantı ve taslak yolu kilitli (`RootView.swift`). Arama tüm kategorilerde, İngilizce çoğullar, sayı klavyesi kapsamı, ücretsiz kullanıcıya aynı ruh halinde ücretsiz parça, önizlemede okunurluk gölgesi, 17 şablonun vitrin fotoğrafı (34 poster) düzeltildi. Doğrulama: `swift test` 154/154, Debug ve Release simulator derlemesi, `App/Scripts/smoke.sh` (montaj adımı dahil) geçti. Gerçek StoreKit yolları (satın alma hatası, onay bekleme, deneme uygunluğu) yalnız derlendi; ürün olmadığı için simulator'da denenemedi. Sahneli 79 şablonun gerçek çıktısı hâlâ cihazda görülmedi (`ExportFlow.swift:185`); macOS'ta uçtan uca montaj testi eklendi (`MontageExportTests`). Aynı gün `924224d` ile simüle kullanıcı panelinin 2. turu koşuldu (4 profil, sessiz): dördü de eskisinden iyi buldu; kafe sahibi "kullanırım" dedi, kuaför ve emlakçı istedikleri şablon Pro olduğu için "kısmen", İngilizce içerik üreticisi "kısmen". Simulator'daki kesik metin ve düz stiller yalnız simulator katmanından (`MontagePreviewOverlay`); macOS render'ında metin tam. Bulgu listesi `judge`'dan geçti; seçilen beş küçük düzeltme (9, 12, 10, 3, 4) yapıldı: `swift test` 166/166, Debug ve Release derlemesi, duman testi geçti.
 ## Sıradaki
 - [ ] Cihaz doğrulaması A–F (ses başlamamalı, tek render, ses üst üste binmemeli, müzik kapatma, çıkışta çökme, ısınma)
 - [ ] G: montaj export'unun metinli çıktısı — 79 şablon cihazda hiç görülmedi (en kritik)
 - [ ] App Store Connect: uygulama + abonelik ürünleri, sonra `BillingBackend.resolved = .storeKit`
 - [ ] GitHub Pages aç (Settings → Pages → main /docs) — gizlilik sayfası 404 = kesin ret
 - [ ] CDN yükleme (`tools/publish-cdn.sh`) ve `TemplateCDNBaseURL`
+- [ ] İlk CDN yayınından önce `hideWhenEmpty` eklenen 31 şablonun manifest `version`'ını artır ve `make-manifest.py` çalıştır
 - [ ] Crash reporting sağlayıcısı seç
-- [ ] Panel: 4:5 ve 1:1 çıktısı yeniden kadraj değil, küçültme + kenar bandı; uygulama içi oynatıcı bunu göstermiyor
+- [ ] Panel: 4:5 ve 1:1 çıktısı yeniden kadraj değil, küçültme + kenar bandı; uygulama içi oynatıcı bunu göstermiyor (12 Aralık düzeltme: oynatıcı seçili oranı gösteriyor, `ExportResultView.swift:90`; kalan iş yalnız gerçek yeniden yerleşim)
 - [ ] Metin alanında kullanıcı yeni satır ekleyemiyor (şablonun kendi satır sonları korunuyor); istenirse ayrı bir "satır ekle" yolu gerek
 - [ ] Karar: `price-list-01` (Hizmet Fiyatları) ücretsiz olsun mu — kuaförün ücretsiz fiyat listesi yok; fiyatlandırma kararı
 - [ ] Karar: aylık planda deneme var mı (`MAGAZA.md:142` "3 gün" diyor, `.storekit` aylıkta deneme tanımlamıyor); ürün kimlikleri `MAGAZA.md:228-229`'da hâlâ açık
@@ -21,7 +22,11 @@ iOS native (SwiftUI + AVFoundation) şablonlu hikâye/reel video uygulaması. 12
 - [ ] `Legal.appStoreURL` hâlâ yer tutucu; App Store kimliği gelince tek satır
 - [ ] Vitrin: saç, tırnak, et yemeği ve iç mekân fotoğrafı yok (saç/tırnak kartları makyaj, "Fırın Kuzu Tandır" başka yemek, oda turu dış cephe ile çıkıyor)
 - [ ] Çökme tanılama (MetricKit) ertelendi: simulator'da doğrulanamıyor, sağlayıcı kararı açık
+- [ ] Cihaz turuna ekle: klavye açıkken alttaki alana ilk dokunuş kayboluyor mu; video eklenince müzik listesinde "orijinal ses" satırı çıkıyor mu
+- [ ] Gönderim sonrası (panel 2): Pro şablonu görmeden paywall (önizleme izni), metin alanında temizle düğmesi, paylaşımda okunur dosya adı, yemek kartlarına uygun fotoğraf
 ## Bitenler
+- [x] Panel 2 düzeltmeleri: "m²" büyük harfte küçük kalıyor, boş rozet metninde hap çizilmiyor (`hideWhenEmpty`, 31 şablon), arama kelime kelime, devam şeridi yazarken gizli, paywall/klip sırası/karşılama metinleri (12 Aralık)
+- [x] Simüle kullanıcı paneli 2. tur (12 Aralık)
 - [x] Yayın hazırlığı turunu commit et ve push et (sekiz commit, 12 Aralık)
 - [x] Yayın hazırlığı turu: ödeme varsayılanı, paywall hata durumları, Pro kilidi, deneme uygunluğu, montaj uçtan uca testi (12 Aralık)
 - [x] Panel: vitrin fotoğrafı–şablon eşleşmesi (tatlı kartında el fotoğrafı, emlak kartında kafe fotoğrafı) (12 Aralık)

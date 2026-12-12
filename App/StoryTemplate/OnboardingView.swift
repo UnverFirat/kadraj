@@ -38,7 +38,7 @@ struct OnboardingView: View {
     private var steps: [Step] {
         [Step(id: 0, icon: "square.grid.2x2.fill",
               title: String(localized: "Şablon seç"),
-              detail: String(localized: "Yemek, indirim, emlak, kutlama… Hazır şablonlar arasından işine uyanı seç.")),
+              detail: String(localized: "Kuaför, yemek, indirim, emlak, kutlama… Hazır şablonlar arasından işine uyanı seç.")),
          Step(id: 1, icon: "photo.on.rectangle.angled",
               title: String(localized: "Medyanı koy"),
               detail: String(localized: "Fotoğraflarını ve videolarını ekle, yazıları kendi sözlerinle değiştir.")),

@@ -2018,6 +2018,17 @@
         }
       }
     },
+    "Fotoğrafın ya da videon şablona yerleşsin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See your photo or video inside the template"
+          }
+        }
+      }
+    },
     "Fotoğrafın şablona yerleşsin": {
       "extractionState": "manual",
       "localizations": {
@@ -2036,17 +2047,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Developer (debug)"
-          }
-        }
-      }
-    },
-    "Geri al": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Move earlier"
           }
         }
       }
@@ -2806,6 +2806,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terms"
+          }
+        }
+      }
+    },
+    "Kuaför, yemek, indirim, emlak, kutlama… Hazır şablonlar arasından işine uyanı seç.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beauty salons, food, deals, real estate, celebrations… Pick the ready-made template that fits."
           }
         }
       }
@@ -3723,6 +3734,17 @@
         }
       }
     },
+    "Sağa taşı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move right"
+          }
+        }
+      }
+    },
     "Seed dışı şablonların posteri gelmez (bkz. docs/cdn-deployment.md).": {
       "extractionState": "manual",
       "localizations": {
@@ -3807,6 +3829,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tagline"
+          }
+        }
+      }
+    },
+    "Sola taşı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move left"
           }
         }
       }
@@ -4669,17 +4702,6 @@
         }
       }
     },
-    "Yemek, indirim, emlak, kutlama… Hazır şablonlar arasından işine uyanı seç.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Food, deals, real estate, celebrations… Pick the ready-made template that fits."
-          }
-        }
-      }
-    },
     "Yemeğin adı": {
       "extractionState": "manual",
       "localizations": {
@@ -4834,13 +4856,13 @@
         }
       }
     },
-    "aylık": {
+    "ayda %@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "monthly"
+            "value": "%@/mo"
           }
         }
       }
@@ -4862,7 +4884,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "color"
+            "value": "Color"
           }
         }
       }
@@ -4874,28 +4896,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "year"
-          }
-        }
-      }
-    },
-    "yıllık": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "yearly"
-          }
-        }
-      }
-    },
-    "yıllık · ayda %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "yearly · %@/mo"
           }
         }
       }
@@ -5281,17 +5281,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Listing details"
-          }
-        }
-      }
-    },
-    "İleri al": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Move later"
           }
         }
       }

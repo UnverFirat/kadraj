@@ -1476,7 +1476,9 @@ struct EditorView: View {
                         .modifier(StageBadge())
                 }
                 .buttonStyle(.plain)
-                Text("Fotoğrafın şablona yerleşsin")
+                // Video da alan karede "fotoğraf" demek yanlış yönlendiriyordu.
+                Text(slotAllowsVideo(first) ? String(localized: "Fotoğrafın ya da videon şablona yerleşsin")
+                                            : String(localized: "Fotoğrafın şablona yerleşsin"))
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(.white.opacity(0.7))
             }

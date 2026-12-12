@@ -361,9 +361,12 @@ struct ClipSettingsView: View {
             VStack(alignment: .leading, spacing: 8) {
                 sectionTitle(String(localized: "Sıra"))
                 HStack(spacing: 10) {
-                    orderButton(String(localized: "Geri al"), icon: "arrow.left",
+                    // Şerit soldan sağa dizili; düğme adları okların yönünü
+                    // söyler. "Geri al / İleri al" Türkçede Geri Al / Yinele
+                    // (undo / redo) diye okunuyordu.
+                    orderButton(String(localized: "Sola taşı"), icon: "arrow.left",
                                 action: onMoveEarlier)
-                    orderButton(String(localized: "İleri al"), icon: "arrow.right",
+                    orderButton(String(localized: "Sağa taşı"), icon: "arrow.right",
                                 action: onMoveLater)
                 }
                 Text("Klip \(displayIndex) / \(totalSlots) — medyayla birlikte kadrajı, başlangıcı ve hızı da taşınır")
