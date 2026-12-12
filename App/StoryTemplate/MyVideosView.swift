@@ -205,7 +205,12 @@ private struct VideoDetailView: View {
 
                 HStack(spacing: 12) {
                     Button(role: .destructive) { onDelete() } label: {
+                        // Yazı tipi SABİT ("Paylaş" ile aynı): yazı tipi
+                        // verilmeyince bu iki etiket Dynamic Type ile büyüyor,
+                        // "Paylaş" sabit kalıyor ve satır kırpılıyordu.
                         Label("Sil", systemImage: "trash")
+                            .font(.system(size: 16, weight: .semibold))
+                            .lineLimit(1)
                             .frame(maxWidth: .infinity).padding(.vertical, 14)
                     }
                     .background(.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
@@ -219,6 +224,8 @@ private struct VideoDetailView: View {
                                 ProgressView().tint(.white)
                             } else {
                                 Label("Kaydet", systemImage: "square.and.arrow.down")
+                                    .font(.system(size: 16, weight: .semibold))
+                                    .lineLimit(1)
                             }
                         }
                         .frame(maxWidth: .infinity).padding(.vertical, 14)
