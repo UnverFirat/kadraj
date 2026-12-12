@@ -1411,7 +1411,10 @@ struct EditorView: View {
                             // Editörde boş slot bir EKSİKTİR: soyut bir sahneyle
                             // doluymuş gibi gösterilmemeli.
                             placeholder: .hint,
-                            accentOverride: accent)
+                            accentOverride: accent,
+                            // Kullanıcının medyası üstündeki metin export'taki
+                            // hapla görünsün; galeri kartı bunu açmaz.
+                            legibilityScrim: true)
         }
     }
 

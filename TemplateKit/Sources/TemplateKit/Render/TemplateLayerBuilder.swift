@@ -287,6 +287,33 @@ public enum TemplateLayerBuilder {
                        context: context)
     }
 
+    /// Metin katmanı id -> okunabilirlik hapının rengi; sözlükte yoksa hap yok.
+    /// Motor DIŞINDA metni `TextRasterizer` ile çizen yer (editörün durağan
+    /// önizlemesi) export'la aynı hapı çizebilsin diye — karar ve renk yukarıdaki
+    /// kuraldan gelir, kopyası tutulmaz.
+    ///
+    /// Bağlam BURADA kurulur, çağırandan alınmaz: kural zaman pencerelerini
+    /// `context.duration` ile karşılaştırır ve önizlemenin bağlamı süreyi 0
+    /// taşır — o bağlamla her pencere çöker, `.auto` hiçbir metni seçmez.
+    public static func legibilityScrimColors(template: Template,
+                                             edits: UserEdits) -> [String: CGColor] {
+        let context = RenderContext(
+            canvasSize: CGSize(width: template.canvas.width, height: template.canvas.height),
+            duration: template.totalDuration,
+            palette: template.resolvedPalette(override: edits.paletteOverride))
+        let layers = template.flattenedLayersForRender(edits: edits)
+        let targets = legibilityScrimTargets(template: template, edits: edits,
+                                             renderLayers: layers, context: context)
+        var result: [String: CGColor] = [:]
+        for layer in layers where targets.contains(layer.id) {
+            guard case .text(let text) = layer.content else { continue }
+            result[layer.id] = scrimColor(behind: resolvedTextColor(text, layer: layer,
+                                                                    edits: edits,
+                                                                    context: context))
+        }
+        return result
+    }
+
     /// Altında KULLANICI MEDYASI kalan metin katmanlarının id'leri.
     ///
     /// SORUN: şablonun tipografisi tasarlanırken zemin bilinir (palet), ama

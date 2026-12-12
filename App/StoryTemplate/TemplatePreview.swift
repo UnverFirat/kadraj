@@ -53,14 +53,20 @@ struct TemplatePreview: View {
     /// Kullanıcının seçtiği vurgu rengi (motor `paletteOverride`'ının önizleme
     /// karşılığı) — editörde renk değiştirince sahne anında güncellensin.
     var accentOverride: String?
+    /// Medyanın üstündeki metne export'taki okunabilirlik hapını çiz. YALNIZ
+    /// editör açar: galeri kartı şablonun TASARIMINI gösterir, hap ise
+    /// kullanıcının kendi medyasına karşı bir önlemdir.
+    var legibilityScrim = false
 
     var body: some View {
         GeometryReader { geo in
             let size = geo.size
+            let layers = visibleLayers
+            let scrims = scrimColors(in: layers)
             ZStack {
                 Color(hex: template.palette["background"] ?? "#000000")
-                ForEach(Array(visibleLayers.enumerated()), id: \.offset) { _, layer in
-                    layerView(layer, canvas: size)
+                ForEach(Array(layers.enumerated()), id: \.offset) { _, layer in
+                    layerView(layer, canvas: size, scrim: scrims[layer.id])
                         .frame(width: size.width * layer.frame.width,
                                height: size.height * layer.frame.height)
                         .rotationEffect(.degrees(layer.rotation))
@@ -103,7 +109,7 @@ struct TemplatePreview: View {
     // MARK: - Katman çizimi
 
     @ViewBuilder
-    private func layerView(_ layer: Layer, canvas: CGSize) -> some View {
+    private func layerView(_ layer: Layer, canvas: CGSize, scrim: CGColor?) -> some View {
         switch layer.content {
         case .shape(let shape):
             let radius = canvas.height * shape.cornerRadius
@@ -124,7 +130,8 @@ struct TemplatePreview: View {
                 // SwiftUI yoluna düşmek boş bir plaka bırakırdı.
                 Color.clear
             } else if let image = engineTextImage(value, content: content, style: style,
-                                                  layer: layer, canvas: canvas) {
+                                                  layer: layer, canvas: canvas,
+                                                  scrim: scrim) {
                 // Görüntü kutu boyutunda üretildi ve çerçeve de kutu: germe yok
                 // (motordaki `contentsGravity = .resize` ile aynı yerleşim).
                 // Etiket: VoiceOver metni eskisi gibi okuyabilsin.
@@ -264,12 +271,11 @@ struct TemplatePreview: View {
     /// `TemplateLayerBuilder.configureText` ile aynı alanlardan kurulur; biri
     /// değişirse öbürü de değişmeli.
     ///
-    /// Okunabilirlik hapı (`scrimColor`) YOK: hangi metnin hap alacağına motor
-    /// `legibilityScrimTargets` ile karar veriyor ve o public değil. Tahmin
-    /// etmek yanlış hap riskini taşır (bkz. oradaki gerekçe), bu yüzden boş.
+    /// Okunabilirlik hapı (`scrim`) çağırandan gelir — bkz. `scrimColors(in:)`;
+    /// nil ise hap ve hale çizilmez.
     private func engineTextImage(_ value: String, content: TextContent,
                                  style: TextStyleOverride, layer: Layer,
-                                 canvas: CGSize) -> CGImage? {
+                                 canvas: CGSize, scrim: CGColor?) -> CGImage? {
         guard canvas.width > 0, canvas.height > 0, displayScale > 0 else { return nil }
         let context = engineContext(for: canvas)
         // Motordaki eksik-rol yedeği (`resolvedColor`): yarı gri.
@@ -292,8 +298,34 @@ struct TemplatePreview: View {
             kern: context.points(content.letterSpacing),
             size: context.rect(layer.frame).size,
             scale: context.displayScale,
-            highlightColor: highlight)
+            highlightColor: highlight,
+            scrimColor: scrim)
         return EngineTextCache.image(for: spec)
+    }
+
+    /// Katman id -> okunabilirlik hapının rengi (yoksa hap yok).
+    ///
+    /// Hangi metnin hap alacağına ve rengine MOTOR karar verir
+    /// (`TemplateLayerBuilder.legibilityScrimColors`, export'la aynı kural);
+    /// burada tahmin yok. Motorun kuralı slotun DOLU olup olmadığına bakmaz,
+    /// o yüzden iki süzgeç buradadır: `legibilityScrim` kapalıyken (galeri
+    /// kartı) ve metnin altındaki slotlardan biri boşken hap çizilmez — yer
+    /// tutucunun üstünde hap, korunacak bir fotoğraf yokken tasarımı bozar.
+    private func scrimColors(in layers: [Layer]) -> [String: CGColor] {
+        guard legibilityScrim, !(photos.isEmpty && videos.isEmpty) else { return [:] }
+        let edits = UserEdits(textOverrides: texts, textStyles: textStyles,
+                              paletteOverride: accentOverride.map { ["accent": $0] })
+        return TemplateLayerBuilder.legibilityScrimColors(template: template, edits: edits)
+            .filter { id, _ in
+                guard let index = layers.firstIndex(where: { $0.id == id }) else { return false }
+                let slotsBelow = layers[..<index].compactMap { below -> Int? in
+                    guard case .mediaSlot(let slot) = below.content,
+                          below.frame.intersectionArea(layers[index].frame) > 0 else { return nil }
+                    return slot.slotIndex
+                }
+                return !slotsBelow.isEmpty
+                    && slotsBelow.allSatisfy { photos[$0] != nil || videos[$0] != nil }
+            }
     }
 
     /// Rasterize başarısız olursa eski SwiftUI yolu — yaklaşık ama kart ya da
