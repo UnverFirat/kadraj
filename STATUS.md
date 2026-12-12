@@ -1,10 +1,10 @@
 durum: geliştirme
-özet: Kadraj — 4 panel bulgusu düzeltilip commit edildi; rakip karşılaştırması yapıldı; sırada cihaz turu (montaj çıktısı)
-güncelleme: 2026-12-06
+özet: Kadraj — yayın hazırlığı kodu commit edilip push edildi; sırada cihaz turu, GitHub Pages ve App Store Connect
+güncelleme: 2026-12-12
 ad: Kadraj
 ---
 ## Nerede kaldık
-iOS native (SwiftUI + AVFoundation) şablonlu hikâye/reel video uygulaması. 127 şablon, TR+EN. Bundle id `com.fireflysoftware.kadraj`. 6 Aralık'ta dört profilli simüle kullanıcı paneli koşuldu; ardından bulgulardan dördü düzeltildi ve iPhone 17 simulator'ında TR+EN doğrulandı, dört commit olarak `main`'e işlendi, push edilmedi. Değişen dosyalar: `EditorView.swift` (✓ tuşu satır eklemiyor, yazarken alt çubuk gizleniyor, odaklı alan görünür kalıyor, fiyat/telefon alanında sayı klavyesi, koyu ilerleme paneli + İptal), `TemplatePreview.swift` (durağan önizleme metni artık export'la aynı `TextRasterizer`'dan geçiyor), `Localizable.xcstrings` (239 → 501 anahtar), `ClipSettingsView.swift`, `TextStyleView.swift`, `PaywallView.swift`. Sahneli (montaj) 79 şablonun gerçek çıktısı simulator'da görülemiyor (`ExportFlow.swift:185`); cihaz doğrulaması hâlâ açık. Xcode 27.2 ile `swift test` derlenmiyor (`TemplateKitDemo/Demo.swift` içinde `import CoreText` eksik). Tek sayfalık eski özet `DURUM.md`.
+iOS native (SwiftUI + AVFoundation) şablonlu hikâye/reel video uygulaması. 127 şablon, TR+EN. Bundle id `com.fireflysoftware.kadraj`. 12 Aralık'ta yayın hazırlığı turu yapıldı: 27 maddelik plan `judge` ajanından geçti, kabul edilenler kodlandı, sekiz commit hâlinde `main`'e işlenip push edildi. Yayın derlemesi artık her zaman gerçek StoreKit kullanıyor (`Store.swift`); paywall'da fiyat yüklenemedi/tekrar dene, bekleyen satın alma ve deneme uygunluğu var; sonuç ekranından açılan paywall sonuç ekranına dönüyor ve Pro alınca "Filigransız yeniden oluştur" çıkıyor; Pro şablona bağlantı ve taslak yolu kilitli (`RootView.swift`). Arama tüm kategorilerde, İngilizce çoğullar, sayı klavyesi kapsamı, ücretsiz kullanıcıya aynı ruh halinde ücretsiz parça, önizlemede okunurluk gölgesi, 17 şablonun vitrin fotoğrafı (34 poster) düzeltildi. Doğrulama: `swift test` 154/154, Debug ve Release simulator derlemesi, `App/Scripts/smoke.sh` (montaj adımı dahil) geçti. Gerçek StoreKit yolları (satın alma hatası, onay bekleme, deneme uygunluğu) yalnız derlendi; ürün olmadığı için simulator'da denenemedi. Sahneli 79 şablonun gerçek çıktısı hâlâ cihazda görülmedi (`ExportFlow.swift:185`); macOS'ta uçtan uca montaj testi eklendi (`MontageExportTests`).
 ## Sıradaki
 - [ ] Cihaz doğrulaması A–F (ses başlamamalı, tek render, ses üst üste binmemeli, müzik kapatma, çıkışta çökme, ısınma)
 - [ ] G: montaj export'unun metinli çıktısı — 79 şablon cihazda hiç görülmedi (en kritik)
@@ -12,19 +12,28 @@ iOS native (SwiftUI + AVFoundation) şablonlu hikâye/reel video uygulaması. 12
 - [ ] GitHub Pages aç (Settings → Pages → main /docs) — gizlilik sayfası 404 = kesin ret
 - [ ] CDN yükleme (`tools/publish-cdn.sh`) ve `TemplateCDNBaseURL`
 - [ ] Crash reporting sağlayıcısı seç
-- [ ] Panel: vitrin fotoğrafı–şablon eşleşmesi (tatlı kartında el fotoğrafı, emlak kartında kafe fotoğrafı)
 - [ ] Panel: 4:5 ve 1:1 çıktısı yeniden kadraj değil, küçültme + kenar bandı; uygulama içi oynatıcı bunu göstermiyor
-- [ ] Panel: arama yalnızca seçili kategoride arıyor
-- [ ] Panel: Pro akışı — paywall'dan "Şimdi değil" sonuç ekranı yerine editöre düşürüyor; deneme başlayınca onay yok, kilit rozetleri kalıyor
-- [ ] `TemplateKitDemo/Demo.swift`'e `import CoreText` ekle (test derlemesi kırık)
-- [ ] `App/Scripts/smoke.sh` eski klip adını arıyor (`sample-03-food.mp4` → `sample-03-cafe.mp4`); montaj adımı hiç koşmuyor
-- [ ] `App/StoryTemplate.storekit` ürün kimlikleri eski (`com.storytemplate.pro.*`)
-- [ ] Yayın temizliği: `NSAllowsLocalNetworking`, fotoğraf izni metninin İngilizcesi, `Legal.appStoreURL`
-- [ ] Önizlemede foto üstü yazının okunurluk gölgesi yok (export'ta var); `TemplateLayerBuilder.legibilityScrimTargets` ve `scrimColor(behind:)` public yapılmalı
-- [ ] Sayı klavyesi yalnızca `price/fiyat/phone/telefon/tel` kimliklerinde açılıyor; `cta`, `value0` gibi alanlar kapsam dışı
-- [ ] İngilizce çoğul biçimleri yok ("1 photos"); eski taslak ve Videolarım başlıkları oluşturuldukları dilde kalıyor
 - [ ] Metin alanında kullanıcı yeni satır ekleyemiyor (şablonun kendi satır sonları korunuyor); istenirse ayrı bir "satır ekle" yolu gerek
+- [ ] Karar: `price-list-01` (Hizmet Fiyatları) ücretsiz olsun mu — kuaförün ücretsiz fiyat listesi yok; fiyatlandırma kararı
+- [ ] Karar: aylık planda deneme var mı (`MAGAZA.md:142` "3 gün" diyor, `.storekit` aylıkta deneme tanımlamıyor); ürün kimlikleri `MAGAZA.md:228-229`'da hâlâ açık
+- [ ] İngilizce fotoğraf izni cümlesini onayla: "Kadraj saves the videos you create to your Photos library." (`InfoPlist.xcstrings`)
+- [ ] ASC ürünleri gelince Xcode StoreKit testinde dene: satın alma hatası, onay bekleyen satın alma, denemesini kullanmış kullanıcı, yenileme sonrası ilk açılış
+- [ ] `Legal.appStoreURL` hâlâ yer tutucu; App Store kimliği gelince tek satır
+- [ ] Vitrin: saç, tırnak, et yemeği ve iç mekân fotoğrafı yok (saç/tırnak kartları makyaj, "Fırın Kuzu Tandır" başka yemek, oda turu dış cephe ile çıkıyor)
+- [ ] Çökme tanılama (MetricKit) ertelendi: simulator'da doğrulanamıyor, sağlayıcı kararı açık
 ## Bitenler
+- [x] Yayın hazırlığı turunu commit et ve push et (sekiz commit, 12 Aralık)
+- [x] Yayın hazırlığı turu: ödeme varsayılanı, paywall hata durumları, Pro kilidi, deneme uygunluğu, montaj uçtan uca testi (12 Aralık)
+- [x] Panel: vitrin fotoğrafı–şablon eşleşmesi (tatlı kartında el fotoğrafı, emlak kartında kafe fotoğrafı) (12 Aralık)
+- [x] Panel: arama yalnızca seçili kategoride arıyor (12 Aralık)
+- [x] Panel: Pro akışı — paywall'dan "Şimdi değil" sonuç ekranı yerine editöre düşürüyor; deneme başlayınca onay yok, kilit rozetleri kalıyor (12 Aralık)
+- [x] `TemplateKitDemo/Demo.swift`'e `import CoreText` ekle (test derlemesi kırık) (12 Aralık)
+- [x] `App/Scripts/smoke.sh` eski klip adını arıyor (`sample-03-food.mp4` → `sample-03-cafe.mp4`); montaj adımı hiç koşmuyor (12 Aralık)
+- [x] `App/StoryTemplate.storekit` ürün kimlikleri eski (`com.storytemplate.pro.*`) (12 Aralık)
+- [x] Yayın temizliği: `NSAllowsLocalNetworking`, fotoğraf izni metninin İngilizcesi, `Legal.appStoreURL` (12 Aralık)
+- [x] Önizlemede foto üstü yazının okunurluk gölgesi yok (export'ta var); `TemplateLayerBuilder.legibilityScrimTargets` ve `scrimColor(behind:)` public yapılmalı (12 Aralık)
+- [x] Sayı klavyesi yalnızca `price/fiyat/phone/telefon/tel` kimliklerinde açılıyor; `cta`, `value0` gibi alanlar kapsam dışı (12 Aralık)
+- [x] İngilizce çoğul biçimleri yok ("1 photos"); eski taslak ve Videolarım başlıkları oluşturuldukları dilde kalıyor (12 Aralık)
 - [x] Karşılaştırma paneli (oturum açmadan): Canva, CapCut ve sohbet AI araçları aynı dört işe göre incelendi (6 Aralık)
 - [x] Panel: İngilizce arayüzde Türkçe kalan ekranlar (klip ayarları, yazı stili, ilerleme, sonuç ekranı; en az 36 dize kataloğa girmemiş) (6 Aralık)
 - [x] Panel: metin girişi — ✓ tuşu satır ekliyor, "Bitti" "Video Oluştur"un üstüne biniyor, odaklı alan kesiliyor, telefon/fiyat alanında sayı klavyesi yok (6 Aralık)
@@ -37,6 +46,8 @@ iOS native (SwiftUI + AVFoundation) şablonlu hikâye/reel video uygulaması. 12
 - [x] Cihaz turu: oynatıcı sızıntısı, otomatik önizleme, çıkışta çökme
 - [x] Müzik kararı: lisans alınmayacak, 21 sentez parça
 ## Engeller / notlar
+- 12 Aralık: yayın derlemesi her zaman StoreKit kullanır; ASC ürünleri tanımlanana kadar yayın derlemesinde Pro açılamaz. Aşağıdaki "ödeme varsayılanı `local`" notu yalnız Debug için geçerli
+- `judge` kararıyla yapılmayanlar: başlıkların dile göre türetilmesi (RET), Videolarım'da gerçek oran (RET), kullanıcının satır eklemesi (ERTELE)
 - Karşılaştırma (6 Aralık, hesapsız web): Canva'da Türkçe fiyat listesi şablonları durağan, video şablonları tek sahne; CapCut TR web'de iş şablonu yok; ChatGPT'de video yok, Gemini'de video ₺199,99/ay. Rakip fiyatlar: Canva Pro 1.920 ₺/yıl, CapCut Pro 2.999,99 TRY/yıl. Hesaplı ve mobil uygulama denemesi yapılmadı
 - Kod borcu: EditorView ~1900 satır, ExportLibrary.add ana thread'de
 - Paywall fiyatları (₺399,99 / ₺79,99) koda gömülü sahte değerler; ödeme varsayılanı `local`, bu haliyle yayınlanırsa Pro ücretsiz açılır

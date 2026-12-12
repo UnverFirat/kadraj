@@ -66,6 +66,19 @@ struct Assets {
         let media = try await MediaPool(samplesDirectory: options.samplesDirectory)
         print("Örnek medya: \(media.description)")
 
+        // SABİTLENEN KLİP YOKSA DUR. `kindOverrides`'taki "ocean-2" gibi bir
+        // satır çözülemeyince araç sessizce başka bir fotoğrafa düşüyordu:
+        // poster yanlış görselle çıkıyor ve kimse fark etmiyordu.
+        let brokenPins = media.unresolvedPins()
+        guard brokenPins.isEmpty else {
+            for pin in brokenPins {
+                print("hata: '\(pin.templateID)' için sabitlenen '\(pin.pin)' klibi yok — "
+                      + "'\(pin.kind)' türünde \(pin.available) klip var "
+                      + "(\(options.samplesDirectory.path))")
+            }
+            exit(1)
+        }
+
         // Manifest sırası = galeri sırası; varlıkları da o sırada üretiriz ki
         // çıktıyı gözle tararken galeriyle aynı sırayı göresin.
         let entries = manifest.templates.filter { options.only == nil || $0.id == options.only }
@@ -445,6 +458,70 @@ struct MediaPool {
         return sum % clips.count
     }
 
+    /// Şablona ÖZEL tür listesi; kategori satırının YERİNE geçer.
+    ///
+    /// Kategori tek başına konuyu anlatmıyor: "Tatlı Vitrin" el fotoğrafıyla,
+    /// emlak kartları kafe fotoğrafıyla çıkıyordu (`room` türünde hiç kare yok,
+    /// emlak adaylarının yarısı kafe). Kategori satırını daraltmak o
+    /// kategorideki HER şablonun seçimini kaydırırdı; burada yalnız yanlış
+    /// çıkanlar sabitlenir, listede olmayan şablonun seçimi birebir aynı kalır.
+    /// Satır ekleyince yalnız o şablonu yenile: `--only <id>` (+ `--lang en`).
+    ///
+    /// Öğe bir TÜR ("dessert") ya da o türün tek bir klibidir ("ocean-2" =
+    /// dosya adı sırasıyla 2. `ocean` klibi). Klip adı geçen liste yazıldığı
+    /// SIRAYLA kullanılır, döndürülmez: "sahil mi dağ mı" kartında hangi slota
+    /// hangi fotoğrafın gideceği belli olmalı (türle seçince döndürme sentetik
+    /// klibe düşüyordu).
+    static let kindOverrides: [String: [String]] = [
+        "dessert-reveal-01": ["dessert"],
+        "coffee-shop-01":    ["cafe"],
+        "daily-special-01":  ["food"],
+        "real-estate-01":    ["house"],
+        "open-house-01":     ["house"],
+        "just-sold-01":      ["house"],
+        "price-drop-01":     ["house"],
+        "for-rent-01":       ["city"],
+        "agent-card-01":     ["city"],
+        // Kategori satırının (ya da satırsız social'ın) konuyu tutturamadığı kartlar.
+        "product-01":        ["clothes"],
+        "nutrition-tip-01":  ["food-1"],
+        "pr-card-01":        ["gym"],
+        "caption-bar-01":    ["dessert"],
+        "bogo-offer-01":     ["dessert"],
+        "coupon-code-01":    ["food"],
+        "poll-card-01":      ["ocean-2", "nature-2"],
+        "throwback-01":      ["ocean-1"]
+    ]
+
+    /// Her klibin TÜRÜ, dosya adından ("sample-01-food.mp4" -> "food").
+    private var kinds: [String] {
+        clips.map { clip -> String in
+            let parts = clip.deletingPathExtension().lastPathComponent.split(separator: "-")
+            return parts.count >= 3 ? String(parts[2]) : ""
+        }
+    }
+
+    /// `kindOverrides` içinde çözülemeyen SABİT klipler ("ocean-2" yazılmış
+    /// ama `ocean` türünde 2. klip yok). Boş dönmeli; doluysa araç durur
+    /// (bkz. `Assets.main`). Örnek klip hiç yoksa her şey gradyan yedeğine
+    /// düştüğü için (ve bu zaten yazıldığı için) kontrol yapılmaz.
+    func unresolvedPins() -> [(templateID: String, pin: String, kind: String, available: Int)] {
+        guard !clips.isEmpty else { return [] }
+        let kinds = self.kinds
+        var broken: [(templateID: String, pin: String, kind: String, available: Int)] = []
+        for (templateID, items) in MediaPool.kindOverrides.sorted(by: { $0.key < $1.key }) {
+            for item in items {
+                let parts = item.split(separator: "-")
+                guard parts.count == 2, let number = Int(parts[1]) else { continue }
+                let count = kinds.filter { $0 == parts[0] }.count
+                if number < 1 || number > count {
+                    broken.append((templateID, item, String(parts[0]), count))
+                }
+            }
+        }
+        return broken
+    }
+
     /// Kliplerin (0 tabanlı) tercih sırası: önce kategoriye yakışanlar, sonra
     /// kalanlar. Aynı kategorideki şablonlar aynı klibe saplanmasın diye liste
     /// şablon id'sine göre DETERMİNİSTİK olarak döndürülür.
@@ -457,10 +534,7 @@ struct MediaPool {
         // Klip TÜRLERİ dosya adından okunur ("sample-01-food.mp4" -> "food"),
         // sabit indeksten değil: `source/` klasörüne gerçek fotoğraf eklenince
         // sıralama kayıyor ve indeks tabanlı eşleştirme yanlış klibi seçiyordu.
-        let kinds = clips.map { clip -> String in
-            let parts = clip.deletingPathExtension().lastPathComponent.split(separator: "-")
-            return parts.count >= 3 ? String(parts[2]) : ""
-        }
+        let kinds = self.kinds
         let wanted: [String]
         switch category {
         case "food":       wanted = ["food", "plate", "dessert", "pour", "hands", "cafe"]
@@ -485,10 +559,15 @@ struct MediaPool {
         case "holiday":    wanted = ["party", "candle", "flowers", "night", "sunset"]
         default:           wanted = []        // social / minimal: tümü
         }
-        let available = wanted.flatMap { kind in
-            kinds.enumerated().filter { $0.element == kind }.map(\.offset)
+        let override = MediaPool.kindOverrides[templateID]
+        let available = (override ?? wanted).flatMap { item -> [Int] in
+            let parts = item.split(separator: "-")
+            let matches = kinds.enumerated().filter { $0.element == parts[0] }.map(\.offset)
+            guard parts.count == 2, let number = Int(parts[1]) else { return matches }
+            return matches.indices.contains(number - 1) ? [matches[number - 1]] : []
         }
-        let rotation = available.isEmpty ? 0 : offset(for: templateID) % available.count
+        let pinned = override?.contains { $0.contains("-") } ?? false
+        let rotation = available.isEmpty || pinned ? 0 : offset(for: templateID) % available.count
         let rotated = Array(available[rotation...] + available[..<rotation])
         // YAKIN PLAN dokular (kumaş/örgü/deri) yalnız İSTEYEN kategoriye gider;
         // yedek listesinin de SONUNA konur. Tam kadraj zemin olarak kullanılınca
