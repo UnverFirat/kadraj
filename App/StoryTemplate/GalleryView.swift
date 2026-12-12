@@ -13,17 +13,25 @@ struct GalleryView: View {
     private let columns = [GridItem(.flexible(), spacing: 14),
                            GridItem(.flexible(), spacing: 14)]
 
+    /// Arama kutusunda yazı var mı. Varken kategori süzgeci DEVRE DIŞI:
+    /// arama tüm kategorilerde yapılır ve "Tümü" çipi seçili görünür.
+    private var isSearching: Bool {
+        !query.trimmingCharacters(in: .whitespaces).isEmpty
+    }
+
     private var visibleProjects: [DemoProject] {
-        var result = library.projects
-        if let category {
-            result = result.filter { $0.template.category == category }
-        }
         let trimmed = query.trimmingCharacters(in: .whitespaces)
-        guard !trimmed.isEmpty else { return result }
+        guard !trimmed.isEmpty else {
+            guard let category else { return library.projects }
+            return library.projects.filter { $0.template.category == category }
+        }
+        // ARAMA KATEGORİYİ AŞAR. Seçili kategoriyle süzülünce "fiyat" tek
+        // sonuç veriyordu, oysa katalogda dört eşleşme var; kullanıcı aradığı
+        // şablonun olmadığını sanıyordu.
         // Eş anlamlı tablosu sorgu başına BİR kez çözülür, 127 şablon için
         // ayrı ayrı değil (bkz. TemplateSynonyms).
         let synonyms = TemplateSynonyms.matching(trimmed)
-        return result.filter { $0.matches(trimmed, synonyms: synonyms) }
+        return library.projects.filter { $0.matches(trimmed, synonyms: synonyms) }
     }
 
     var body: some View {
@@ -327,11 +335,19 @@ struct GalleryView: View {
         let categories = TemplateCategory.sorted(library.projects.map(\.template.category))
         return ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                chip(title: String(localized: "Tümü"), selected: category == nil) { category = nil }
+                chip(title: String(localized: "Tümü"),
+                     selected: category == nil || isSearching) { category = nil }
                 ForEach(categories, id: \.self) { name in
                     chip(title: TemplateCategory.label(name).resolved(languageCode: AppLanguage.code),
-                         selected: category == name) {
-                        category = category == name ? nil : name
+                         selected: category == name && !isSearching) {
+                        if isSearching {
+                            // Arama sürerken çipe dokunmak aramayı bırakıp o
+                            // kategoriye geçmek demek.
+                            query = ""
+                            category = name
+                        } else {
+                            category = category == name ? nil : name
+                        }
                     }
                 }
             }
@@ -452,11 +468,20 @@ struct TemplateCard: View {
 
     @ViewBuilder private var badge: some View {
         if project.template.isPro {
-            Label("PRO", systemImage: "lock.fill")
-                .font(.system(size: 9, weight: .heavy))
-                .padding(.horizontal, 7).padding(.vertical, 4)
-                .background(Color(hex: "#F2C14E"), in: Capsule())
-                .foregroundStyle(.black)
+            // Kilit simgesi `locked`dan gelir (karartma ve dokunma kapısıyla
+            // aynı değer): Pro alındığı an kaybolur. "PRO" yazısı kalır —
+            // kullanıcı hangi şablonların aboneliğiyle geldiğini görsün.
+            Group {
+                if locked {
+                    Label("PRO", systemImage: "lock.fill")
+                } else {
+                    Text("PRO")
+                }
+            }
+            .font(.system(size: 9, weight: .heavy))
+            .padding(.horizontal, 7).padding(.vertical, 4)
+            .background(Color(hex: "#F2C14E"), in: Capsule())
+            .foregroundStyle(.black)
         } else if let tag = project.tags.first {
             Text(tag == "new" ? String(localized: "YENİ") : String(localized: "POPÜLER"))
                 .font(.system(size: 9, weight: .heavy))
