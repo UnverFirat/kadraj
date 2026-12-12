@@ -183,7 +183,12 @@ struct EditorView: View {
                     .aspectRatio(9.0 / 16.0, contentMode: .fit)
                     .background(Color(hex: project.template.palette["background"] ?? "#0B0B0D"))
                     .overlay { if isImportingMedia { importingBadge } }
-                    .overlay(alignment: .top) { if restoredDraft { draftBanner } }
+                    // YAZARKEN GİZLİ: klavye açıkken sahne küçülüyor ve sabit
+                    // boyutlu şerit harf harf dikey bir sütuna eziliyordu
+                    // (boş kare ipucuyla aynı kural). Klavye kapanınca döner.
+                    .overlay(alignment: .top) {
+                        if restoredDraft, focusedField == nil { draftBanner }
+                    }
                     .clipShape(RoundedRectangle(cornerRadius: 18))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .padding(.horizontal, 16)
