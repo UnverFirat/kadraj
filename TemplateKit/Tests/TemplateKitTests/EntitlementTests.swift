@@ -35,6 +35,49 @@ final class EntitlementTests: XCTestCase {
         XCTAssertEqual(entitlements.resolvedTrack(proTrack)?.id, proTrack.id)
     }
 
+    /// Ücretsiz şablonun varsayılan parçası Pro olabilir (katalogda 19 tane).
+    /// Ücretsiz kullanıcı o zaman AYNI havada ücretsiz bir parça almalı —
+    /// hareketli şablon sakin parçayla çıkmasın; Pro kullanıcı ise şablonun
+    /// kendi varsayılanını değişmeden almalı.
+    func testFreeTemplatesResolveToAFreeTrackOfTheSameMood() throws {
+        // Depodaki gerçek katalog (bkz. MusicTests.templatesDirectory).
+        let templates = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()           // TemplateKitTests
+            .deletingLastPathComponent()           // Tests
+            .deletingLastPathComponent()           // TemplateKit
+            .deletingLastPathComponent()           // repo kökü
+            .appendingPathComponent("templates")
+        let files = try FileManager.default.contentsOfDirectory(at: templates,
+                                                                includingPropertiesForKeys: nil)
+            .filter { $0.pathExtension == "json" && $0.lastPathComponent != "manifest.json" }
+        let free = Entitlements(status: .free)
+        let pro = Entitlements(status: .pro())
+
+        var checked = 0
+        for file in files {
+            let template = try JSONDecoder().decode(Template.self, from: Data(contentsOf: file))
+            guard !template.isPro else { continue }
+            let fallback = try XCTUnwrap(MusicLibrary.defaultTrack(for: template), template.id)
+            checked += 1
+
+            let resolved = try XCTUnwrap(free.resolvedTrack(fallback), template.id)
+            XCTAssertFalse(resolved.isPro, "\(template.id): ücretsiz kullanıcıya Pro parça \(resolved.id)")
+            XCTAssertEqual(resolved.mood, fallback.mood,
+                           "\(template.id): \(fallback.id) → \(resolved.id) hava değiştirdi")
+            XCTAssertEqual(pro.resolvedTrack(fallback)?.id, fallback.id, template.id)
+        }
+        XCTAssertGreaterThan(checked, 0, "şablon klasörü bulunamadı: \(templates.path)")
+
+        // Kuralın dayanağı: HER havada en az bir ücretsiz parça var. Şablon
+        // verisi bir gün düzeltilse bile (ücretsiz şablon → ücretsiz varsayılan)
+        // bu döngü kuralı sınamaya devam eder.
+        for track in MusicLibrary.all where track.isPro {
+            let resolved = try XCTUnwrap(free.resolvedTrack(track), track.id)
+            XCTAssertFalse(resolved.isPro, track.id)
+            XCTAssertEqual(resolved.mood, track.mood, "\(track.id) → \(resolved.id)")
+        }
+    }
+
     func testPurchasePersistsAndYearlyStartsTrial() async throws {
         let (provider, _) = makeProvider()
         XCTAssertEqual(provider.status, .free)

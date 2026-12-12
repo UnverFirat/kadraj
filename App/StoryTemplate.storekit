@@ -36,7 +36,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "com.storytemplate.pro.monthly",
+          "productID" : "com.fireflysoftware.kadraj.pro.monthly",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "Pro Monthly",
           "subscriptionGroupID" : "pro",
@@ -66,7 +66,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "com.storytemplate.pro.yearly",
+          "productID" : "com.fireflysoftware.kadraj.pro.yearly",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "Pro Yearly",
           "subscriptionGroupID" : "pro",

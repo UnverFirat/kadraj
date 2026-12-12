@@ -1828,6 +1828,17 @@
         }
       }
     },
+    "Filigransız yeniden oluştur": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Re-create without watermark"
+          }
+        }
+      }
+    },
     "Filigranı kaldır": {
       "extractionState": "manual",
       "localizations": {
@@ -1857,6 +1868,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Price"
+          }
+        }
+      }
+    },
+    "Fiyatlar yüklenemedi. Bağlantını kontrol edip tekrar dene.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prices could not be loaded. Check your connection and try again."
           }
         }
       }
@@ -3562,6 +3584,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Artist"
+          }
+        }
+      }
+    },
+    "Satın alma onay bekliyor. Onaylanınca Pro açılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your purchase is waiting for approval. Pro unlocks once it is approved."
+          }
+        }
+      }
+    },
+    "Satın alma tamamlanamadı. Tekrar dener misin?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The purchase did not go through. Please try again."
           }
         }
       }

@@ -74,7 +74,9 @@ enum Legal {
         }
         let period = product.plan == .monthly
             ? String(localized: "ay") : String(localized: "yıl")
-        let trial = product.trialDays > 0
+        // Deneme cümlesi yalnız kullanıcı denemeden GERÇEKTEN yararlanacaksa
+        // yazılır; daha önce kullanmış kişiden ücret hemen alınır.
+        let trial = product.offersTrial
             ? String(localized: "\(product.trialDays) günlük ücretsiz deneme sonunda ")
             : ""
         return String(localized: "\(trial)\(product.priceText) / \(period). Abonelik, dönem bitiminden en az 24 saat önce iptal edilmezse otomatik yenilenir ve ücret Apple hesabına yansır. İptal: Ayarlar → Apple Kimliği → Abonelikler.")

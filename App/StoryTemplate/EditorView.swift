@@ -82,6 +82,14 @@ struct EditorView: View {
     /// ise bitişte tükeniyor. Sonuç ekranı da başlangıçtaki durumu anlatmalı,
     /// yoksa "hediye" mesajı kendi tükettiği hakkın ardından kaybolurdu.
     @State private var usedFirstFreeExport = false
+    /// Bu export BAŞLARKEN filigran kararı neydi (motora geçen değerin aynısı).
+    /// Bitişte okumak yanlış: render sürerken hak değişirse (ör. onayı geç
+    /// gelen satın alma) sonuç ekranı videoda OLMAYAN bir durumu anlatırdı.
+    @State private var exportWatermarked = false
+    /// Müzik koruması (bkz. `applyMusicGuardIfReady`) eldeki parça için hâlâ
+    /// bekliyor mu. Şablonun varsayılanı ve taslaktan gelen parça için `true`;
+    /// bir kez çalışınca ya da kullanıcı parçayı KENDİ seçince `false`.
+    @State private var musicNeedsGuard = true
     /// Panelde açık olan sekme.
     @State private var panel: Panel = .media
     /// Seçilen dosya okunuyor (iCloud videosu birkaç saniye sürebilir).
@@ -123,6 +131,9 @@ struct EditorView: View {
         /// Bu video bir kerelik "ilk videon bizden" hakkıyla mı çıktı — sonuç
         /// ekranı hediyeyi söyleyip sonrakilerin filigranlı olacağını belirtir.
         let usedFirstFreeExport: Bool
+        /// Video filigranlı mı çıktı — kullanıcı sonuç ekranından Pro'ya
+        /// geçerse "Filigransız yeniden oluştur" buna göre gösterilir.
+        let watermarked: Bool
     }
 
     enum Panel: String, CaseIterable, Identifiable {
@@ -213,6 +224,12 @@ struct EditorView: View {
         .onAppear {
             Analytics.shared.log(.templateOpened(id: project.id,
                                                  isPro: project.template.isPro))
+            // Ücretsiz kullanıcı, export'ta GERÇEKTEN kullanılacak parçayı
+            // görsün ve duysun: şablonun varsayılanı Pro ise aynı havadaki
+            // ücretsiz parçaya düşülür (export ile aynı kural). Pro'da ve
+            // kilitsiz parçada hiçbir şey değişmez. Haklar henüz okunmadıysa
+            // bekler (aşağıdaki `onChange(of: store.entitlementsLoaded)`).
+            applyMusicGuardIfReady()
             // Screenshot otomasyonu: PHPicker seçimini taklit et — verilen medyayı
             // ilk slota koyup (kullanıcının galeriden seçmesiyle aynı yol) export et.
             injectMediaIfRequested()
@@ -280,7 +297,9 @@ struct EditorView: View {
                     accentHex: tintHex,
                     style: textStyleBinding(for: key))
             case .music:
-                MusicPicker(selection: $music,
+                // Kullanıcının KENDİ seçimi: müzik koruması artık dokunmaz.
+                MusicPicker(selection: Binding(get: { music },
+                                               set: { music = $0; musicNeedsGuard = false }),
                             duration: project.template.totalDuration,
                             isPro: store.entitlements.isPro,
                             useOriginalAudio: $useOriginalAudio,
@@ -307,8 +326,11 @@ struct EditorView: View {
                 // video ne de "Önizle" düğmesi kalıyordu (`.task(id:)`
                 // yeniden çalışmadığı için oynatıcı geri gelmiyor).
                 previewPlayer?.pause()
+                // Filigran kararı export BAŞLARKEN verildi (bkz. `startExport`);
+                // burada yeniden okunmaz — arada hak değişmiş olabilir.
                 result = ExportResult(url: register(url),
-                                      usedFirstFreeExport: usedFirstFreeExport)
+                                      usedFirstFreeExport: usedFirstFreeExport,
+                                      watermarked: exportWatermarked)
                 // Hak burada tükenir: video GERÇEKTEN çıktı. Başlangıçta
                 // tüketilseydi iptal eden ya da render'ı patlayan kullanıcı
                 // hiç video görmeden hediyesini kaybederdi.
@@ -338,6 +360,10 @@ struct EditorView: View {
             silenceStalePreview()
             markDirty()
         }
+        // Haklar editör açıldıktan SONRA okunduysa müzik koruması şimdi çalışır.
+        .onChange(of: store.entitlementsLoaded) { _, _ in
+            applyMusicGuardIfReady()
+        }
         .fullScreenCover(item: $result) { finished in
             ExportResultView(
                 url: finished.url,
@@ -347,9 +373,19 @@ struct EditorView: View {
                 accentHex: tintHex,
                 showsProUpsell: !store.entitlements.isPro,
                 gotFirstFreeExport: finished.usedFirstFreeExport,
+                isWatermarked: finished.watermarked,
+                // Paywall'ı sonuç ekranı KENDİ üstünde açar; burada yalnız
+                // olay kaydedilir. Eskiden ekran kapatılıp kökteki paywall
+                // açılıyordu: "Şimdi değil" diyen kullanıcı videosunu değil
+                // editörü buluyordu.
                 onUpgrade: {
+                    Analytics.shared.log(.paywallShown(reason: String(localized: "Filigransız dışa aktarım Pro'da")))
+                },
+                // Pro bu ekrandan alındıysa eldeki video hâlâ filigranlı:
+                // kullanıcı isterse aynı iş filigransız yeniden oluşturulur.
+                onRecreate: {
                     closeResult()
-                    store.showPaywall(reason: String(localized: "Filigransız dışa aktarım Pro'da"))
+                    startExport()
                 },
                 onEditAgain: { closeResult() },
                 onNewVideo: {
@@ -444,6 +480,10 @@ struct EditorView: View {
         } else if !draft.useOriginalAudio {
             music = nil
         }
+        // Taslak Pro iken kaydedilmiş olabilir; abonelik bittiyse parça kilitli.
+        // Parça değişti: koruma bu parça için yeniden (bir kez) çalışır.
+        musicNeedsGuard = true
+        applyMusicGuardIfReady()
         restoredDraft = true
         // RENDER BAŞLATMAZ. Burada `startPreview()` duruyordu — otomatik
         // önizleme döneminden kalma. §0a'da önizleme ELLE'ye çevrilirken
@@ -471,7 +511,26 @@ struct EditorView: View {
     /// menüyü de kaybetmesin.
     private var hasEdits: Bool {
         texts != project.texts || !textStyles.isEmpty || accent != nil
-            || music?.id != project.template.audio?.defaultTrackId || useOriginalAudio
+            || music?.id != defaultMusic?.id || useOriginalAudio
+    }
+
+    /// Bu kullanıcının editörü açtığında gördüğü parça: şablonun varsayılanı,
+    /// kilitliyse aynı havadaki ücretsiz karşılığı (bkz. `resolvedTrack`).
+    private var defaultMusic: TemplateKit.MusicTrack? {
+        store.entitlements.resolvedTrack(MusicLibrary.defaultTrack(for: project.template))
+    }
+
+    /// Müzik koruması: kilitli parçayı aynı havadaki ücretsiz karşılığına
+    /// düşürür (bkz. `Entitlements.resolvedTrack`).
+    ///
+    /// YALNIZ HAKLAR OKUNDUKTAN SONRA çalışır: gerçek mağazada açılışın ilk
+    /// anında Pro kullanıcı `free` görünebiliyor, o anda çalışan koruma Pro
+    /// varsayılanı KALICI olarak ücretsiz parçayla değiştiriyordu. Parça başına
+    /// BİR KEZ çalışır ve kullanıcının kendi seçtiği parçaya dokunmaz.
+    private func applyMusicGuardIfReady() {
+        guard store.entitlementsLoaded, musicNeedsGuard else { return }
+        musicNeedsGuard = false
+        music = store.entitlements.resolvedTrack(music)
     }
 
     /// Taslağı bırakıp şablonun temiz haline dön.
@@ -494,7 +553,7 @@ struct EditorView: View {
         texts = project.texts
         accent = nil
         useOriginalAudio = false
-        music = MusicLibrary.defaultTrack(for: project.template)
+        music = defaultMusic
         restoredDraft = false
         previewStale = false
         preview.phase = .idle
@@ -1667,9 +1726,13 @@ struct EditorView: View {
         previewMusic.stop()
         // Hakkı ŞİMDİ oku (tüketme): filigran kararı da bu anın durumuyla
         // veriliyor, sonuç ekranı aynı anı anlatsın.
-        usedFirstFreeExport = store.entitlements.hasFirstFreeExport
+        // Tek anlık görüntü: motora giden karar ile sonuç ekranına taşınan
+        // değer aynı `Entitlements`'tan çıksın.
+        let entitlements = store.entitlements
+        usedFirstFreeExport = entitlements.hasFirstFreeExport
+        exportWatermarked = entitlements.includeWatermark
         flow.run(project: project, texts: texts, photos: photos, videos: videos,
-                 music: music, entitlements: store.entitlements,
+                 music: music, entitlements: entitlements,
                  accentOverride: accent, speeds: speeds,
                  crops: crops, starts: starts, textStyles: textStyles,
                  originalAudioFrom: originalAudioSource?.url,

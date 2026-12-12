@@ -9,9 +9,9 @@ import StoreKit
 /// `LocalEntitlementProvider` demo/test yolunda kalır.
 ///
 /// Akış:
-/// 1. `start()` — açılışta bir kez: ürünleri çeker, `Transaction.updates`
-///    dinleyicisini kurar (dışarıda yapılan/yenilenen satın alımlar), mevcut
-///    hakları tazeler.
+/// 1. `start()` — açılışta bir kez: `Transaction.updates` dinleyicisini kurar
+///    (dışarıda yapılan/yenilenen satın alımlar), mevcut hakları tazeler,
+///    sonra ürünleri çeker.
 /// 2. `status` her zaman SENKRON okunur (protokol sözleşmesi). Değer
 ///    `EntitlementCache`'ten gelir → mağaza cevabı gecikirken bile doğru.
 /// 3. Doğrulama: `VerificationResult` yalnız `.verified` kabul edilir. Sunucu
@@ -107,8 +107,9 @@ public final class StoreKitEntitlementProvider: EntitlementProvider, @unchecked 
             throw EntitlementError.cancelled
         case .pending:
             // "Ask to buy" (aile onayı) — onaylanınca Transaction.updates düşer.
+            // Hata DEĞİL: paywall bunu "onay bekliyor" diye gösterir.
             analytics.log(.purchaseFailed(productID: product.id, reason: "pending"))
-            throw EntitlementError.unavailable
+            throw EntitlementError.pending
         @unknown default:
             throw EntitlementError.unavailable
         }
@@ -126,12 +127,19 @@ public final class StoreKitEntitlementProvider: EntitlementProvider, @unchecked 
 
     // MARK: Yaşam döngüsü
 
-    /// Açılışta bir kez çağrılır: ürünler + hak durumu + işlem dinleyicisi.
+    /// Açılışta bir kez çağrılır: işlem dinleyicisi + hak durumu + ürünler.
+    ///
+    /// SIRA ÖNEMLİ: haklar ürünlerden ÖNCE okunur. Hak okuması cihazdaki işlem
+    /// kayıtlarına bakar (ağ yok), ürünler ise ağ çağrısıdır; tersi sırada Pro
+    /// kullanıcı ürünler gelene kadar ücretsiz görünüyordu.
     @discardableResult
     public func start() async -> EntitlementStatus {
         startObservingTransactions()
+        await refreshEntitlements()
         await loadProducts()
-        return await refreshEntitlements()
+        // Ürünler beklenirken dinleyici durumu güncellemiş olabilir: en son
+        // yazılan değer döner, ağ çağrısından önce okunan değil.
+        return status
     }
 
     /// Mağaza dışında olan değişiklikleri (yenileme, iptal, aile paylaşımı,
@@ -167,13 +175,17 @@ public final class StoreKitEntitlementProvider: EntitlementProvider, @unchecked 
             guard let product = fetched.first(where: { $0.id == id }),
                   let plan = configuration.plan(for: id) else { continue }
             byID[id] = product
+            // Deneme hakkı abonelik grubu başına BİR kez: daha önce kullanmış
+            // kişiye "ücretsiz deneme" denmemeli, ücret hemen kesilir.
+            let eligible = await product.subscription?.isEligibleForIntroOffer ?? true
             models.append(SubscriptionProduct(id: id,
                                               plan: plan,
                                               priceText: product.displayPrice,
                                               periodText: Self.periodText(for: product, plan: plan),
                                               trialDays: Self.trialDays(for: product),
                                               pricePerMonthText: Self.pricePerMonth(for: product,
-                                                                                    plan: plan)))
+                                                                                    plan: plan),
+                                              isEligibleForTrial: eligible))
         }
         store(products: byID, models: models)
     }

@@ -12,8 +12,15 @@ struct PaywallView: View {
 
     /// Paywall'ı hangi eylem tetikledi ("Bu şablon Pro" gibi).
     let reason: String?
+    /// Pro açılınca ekran kendini kapatsın mı. Paywall bir sheet olarak
+    /// açıldığında EVET (varsayılan). Kilitli şablonun editör hedefinde yerinde
+    /// gösterildiğinde HAYIR: orada Pro açılınca ekranın yerini editör alır,
+    /// `dismiss()` ise kullanıcıyı galeriye geri atardı.
+    var dismissOnPurchase = true
     @State private var selected: SubscriptionPlan = .yearly
     @State private var restoreFailed = false
+    /// Son satın alma denemesinin sonucu (nil = henüz deneme yok).
+    @State private var purchaseOutcome: Store.PurchaseOutcome?
 
     /// (ikon, başlık, açıklama). Metinler String olduğu için (Text literali
     /// değil) çeviri açıkça istenir.
@@ -90,6 +97,17 @@ struct PaywallView: View {
             .padding(.trailing, 18)
             .padding(.top, 14)
         }
+        // Açılışta ürünler gelmediyse (internet yoktu) paywall her açıldığında
+        // bir kez daha denenir; kullanıcı "Tekrar dene"yi aramak zorunda kalmaz.
+        .task {
+            if store.productLoadState == .failed { await store.reloadProducts() }
+        }
+        // Pro NEREDEN açılırsa açılsın (satın alma, geri yükleme, onayı
+        // sonradan gelen işlem) ekran kendini kapatır. Sonuç ekranının üstünde
+        // açıldığında onu kapatacak başka kimse yok.
+        .onChange(of: store.entitlements.isPro) { _, isPro in
+            if isPro, dismissOnPurchase { dismiss() }
+        }
     }
 
     private var header: some View {
@@ -113,14 +131,39 @@ struct PaywallView: View {
             // plan göstermek yok — uydurulmuş fiyat hem yanıltıcı hem App Store
             // kuralına aykırı.
             if store.products.isEmpty {
-                HStack(spacing: 10) {
-                    ProgressView().controlSize(.small)
-                    Text("Fiyatlar yükleniyor…")
-                        .font(.system(size: 13))
-                        .foregroundStyle(.white.opacity(0.6))
+                if store.productLoadState == .failed {
+                    // Mağaza cevap vermedi (internet yok, ürün yok, zaman
+                    // aşımı): sonsuz dönen gösterge yerine çıkış yolu.
+                    VStack(spacing: 10) {
+                        Text("Fiyatlar yüklenemedi. Bağlantını kontrol edip tekrar dene.")
+                            .font(.system(size: 13))
+                            .foregroundStyle(.white.opacity(0.7))
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Button {
+                            Haptics.tap()
+                            Task { await store.reloadProducts() }
+                        } label: {
+                            Text("Tekrar dene")
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(Color(hex: "#F2C14E"))
+                                .padding(.horizontal, 16).padding(.vertical, 8)
+                                .background(Color(hex: "#F2C14E").opacity(0.12), in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 14)
+                } else {
+                    HStack(spacing: 10) {
+                        ProgressView().controlSize(.small)
+                        Text("Fiyatlar yükleniyor…")
+                            .font(.system(size: 13))
+                            .foregroundStyle(.white.opacity(0.6))
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 22)
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 22)
             }
             // Önerilen plan ÜSTTE durur: seçili olan planın listenin altında
             // kalması, kullanıcıya önce reddetmek istediği seçeneği okutuyor.
@@ -158,7 +201,9 @@ struct PaywallView: View {
                         VStack(alignment: .trailing, spacing: 2) {
                             Text(product.priceText)
                                 .font(.system(size: 16, weight: .semibold))
-                            if product.trialDays > 0 {
+                            // Denemeyi daha önce kullanmış kişiye rozet
+                            // gösterilmez: ücret hemen kesilecek.
+                            if product.offersTrial {
                                 Text("\(product.trialDays) gün ücretsiz")
                                     .font(.system(size: 10, weight: .heavy))
                                     .padding(.horizontal, 6).padding(.vertical, 3)
@@ -212,8 +257,9 @@ struct PaywallView: View {
                 guard let product = store.products.first(where: { $0.plan == selected })
                 else { return }
                 Haptics.tap()
+                purchaseOutcome = nil
                 Task {
-                    await store.purchase(product)
+                    purchaseOutcome = await store.purchase(product)
                     if store.entitlements.isPro { Haptics.success() }
                 }
             } label: {
@@ -243,6 +289,20 @@ struct PaywallView: View {
 
             if restoreFailed {
                 Text("Geri yüklenecek abonelik bulunamadı.")
+                    .font(.system(size: 10))
+                    .foregroundStyle(.white.opacity(0.8))
+                    .multilineTextAlignment(.center)
+            }
+
+            // Satın alma sonucu. İptal bilerek YOK: kullanıcı kendi vazgeçti.
+            // Onay bekleyen işlem (aile onayı, banka doğrulaması) hata değil.
+            if purchaseOutcome == .failed {
+                Text("Satın alma tamamlanamadı. Tekrar dener misin?")
+                    .font(.system(size: 10))
+                    .foregroundStyle(.white.opacity(0.8))
+                    .multilineTextAlignment(.center)
+            } else if purchaseOutcome == .pending {
+                Text("Satın alma onay bekliyor. Onaylanınca Pro açılır.")
                     .font(.system(size: 10))
                     .foregroundStyle(.white.opacity(0.8))
                     .multilineTextAlignment(.center)
@@ -293,6 +353,8 @@ struct PaywallView: View {
     }
 
     private var selectedProductHasTrial: Bool {
-        selectedProduct.map { $0.trialDays > 0 } ?? false
+        // Deneme üründe olsa bile kullanıcı ondan yararlanamıyorsa düğme
+        // "Ücretsiz denemeyi başlat" DEMEZ (bkz. `offersTrial`).
+        selectedProduct.map { $0.offersTrial } ?? false
     }
 }

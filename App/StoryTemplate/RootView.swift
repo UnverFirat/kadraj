@@ -9,6 +9,7 @@ import TemplateKit
 struct RootView: View {
     @EnvironmentObject var library: DemoLibrary
     @EnvironmentObject var store: Store
+    @Environment(\.scenePhase) private var scenePhase
 
     @State private var tab: Tab = .templates
     @State private var path: [Route] = []
@@ -27,7 +28,11 @@ struct RootView: View {
                         switch route {
                         case .editor(let id, let autoExport):
                             if let project = library.project(templateID: id) {
-                                EditorView(project: project, autoExport: autoExport)
+                                // Editöre giden HER yol buradan geçer: galeri
+                                // kartı, deep link, "kaldığın yerden devam"
+                                // taslağı, `--route`. Kilit bu yüzden burada
+                                // da sorulur (bkz. `EditorGate`).
+                                EditorGate(project: project, autoExport: autoExport)
                             } else {
                                 MissingTemplateView(templateID: id)
                             }
@@ -74,6 +79,12 @@ struct RootView: View {
             }
         }
         .onOpenURL { open($0) }
+        // Uygulama öne geldiğinde haklar yeniden okunur: abonelik dışarıda
+        // yenilenmiş, bitmiş ya da onayı sonradan gelmiş olabilir. Durum
+        // değişmediyse `refresh` hiçbir şey yayınlamaz (ekran kıpırdamaz).
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await store.refresh() } }
+        }
         .onAppear {
             // Taptic Engine'i uyandır: soğuk motorda ilk titreşim geç düşer ve
             // kullanıcı bunu "ilk dokunuş kastı" diye okur (bkz. Haptics).
@@ -121,6 +132,47 @@ struct RootView: View {
 
 enum Route: Hashable {
     case editor(templateID: String, autoExport: Bool)
+}
+
+/// Editör hedefinin kapısı: Pro şablon, Pro olmayan kullanıcıya editör yerine
+/// paywall'ı gösterir.
+///
+/// Galeri kartı kilidi zaten soruyor, ama editöre galeriden GEÇMEYEN yollar da
+/// var: `kadraj://sablon/<id>` bağlantısı ve aboneliği bittikten sonra Pro
+/// şablonda kalmış bir taslak. Kural tek yerde, hedefin kendisinde durur.
+/// Satın alma burada biterse paywall'ın yerini editör alır (kullanıcı açmak
+/// istediği şablona varır); "Şimdi değil" bir önceki ekrana döner.
+/// Haklar henüz okunmadıysa Pro şablonda karar BEKLETİLİR (nötr yükleniyor).
+private struct EditorGate: View {
+    let project: DemoProject
+    let autoExport: Bool
+    @EnvironmentObject var store: Store
+
+    /// Galerinin kilitli kartta kullandığı cümlenin aynısı.
+    private var reason: String {
+        String(localized: "\(project.template.name.resolved(languageCode: AppLanguage.code)) Pro şablon")
+    }
+
+    var body: some View {
+        if project.template.isPro, !store.entitlementsLoaded {
+            // Haklar henüz okunmadı (gerçek mağazada açılışın ilk anı): Pro
+            // kullanıcıya yanlışlıkla paywall göstermek yerine NÖTR bir
+            // bekleme. Bayrak kendiliğinden açılır (bkz.
+            // `Store.entitlementsLoaded`); ücretsiz şablon hiç beklemez.
+            ProgressView()
+                .tint(.white)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Color.black.ignoresSafeArea())
+                .toolbar(.hidden, for: .tabBar)
+        } else if store.entitlements.isLocked(project.template) {
+            PaywallView(reason: reason, dismissOnPurchase: false)
+                .toolbar(.hidden, for: .navigationBar)
+                .toolbar(.hidden, for: .tabBar)
+                .onAppear { Analytics.shared.log(.paywallShown(reason: reason)) }
+        } else {
+            EditorView(project: project, autoExport: autoExport)
+        }
+    }
 }
 
 /// Deep link / launch bayrağı katalogda olmayan bir şablonu işaret ettiğinde.

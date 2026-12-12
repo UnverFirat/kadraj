@@ -44,23 +44,39 @@ public struct SubscriptionProduct: Identifiable, Equatable, Sendable {
     public let pricePerMonthText: String?
     /// Ücretsiz deneme günü (0 = deneme yok). Yıllıkta 3 gün.
     public let trialDays: Int
+    /// Kullanıcı tanıtım teklifinden (ücretsiz deneme) HÂLÂ yararlanabilir mi.
+    ///
+    /// Mağaza denemeyi abonelik grubu başına bir kez verir: daha önce
+    /// kullanmış biri için `trialDays` yine dolu gelir ama satın alma anında
+    /// ücret hemen kesilir. Paywall "ücretsiz deneme" sözünü yalnız bu alan
+    /// `true` iken verebilir (bkz. `offersTrial`).
+    public let isEligibleForTrial: Bool
 
     public init(id: String, plan: SubscriptionPlan, priceText: String,
                 periodText: String, trialDays: Int = 0,
-                pricePerMonthText: String? = nil) {
+                pricePerMonthText: String? = nil,
+                isEligibleForTrial: Bool = true) {
         self.id = id
         self.plan = plan
         self.priceText = priceText
         self.periodText = periodText
         self.trialDays = trialDays
         self.pricePerMonthText = pricePerMonthText
+        self.isEligibleForTrial = isEligibleForTrial
     }
+
+    /// Bu kullanıcıya GERÇEKTEN ücretsiz deneme sunuluyor mu: üründe deneme
+    /// var VE kullanıcı ondan yararlanabiliyor.
+    public var offersTrial: Bool { trialDays > 0 && isEligibleForTrial }
 }
 
 public enum EntitlementError: Error, Equatable {
     case cancelled
     case unavailable
     case nothingToRestore
+    /// Satın alma başladı ama onay bekliyor ("Ask to Buy" aile onayı, banka
+    /// doğrulaması). Hata değil: onaylanınca hak kendiliğinden gelir.
+    case pending
 }
 
 /// Abonelik sağlayıcısı arayüzü.
@@ -129,9 +145,15 @@ public struct Entitlements: Equatable, Sendable {
 
     /// Kilitli parça seçiliyse ücretsiz bir alternatife düşer (export
     /// kilitliyken sessizce Pro içerik kullanılmasın).
+    ///
+    /// Önce AYNI havadaki (`mood`) ücretsiz parça aranır: hareketli bir
+    /// şablon ücretsiz kullanıcıda sakin bir parçayla çıkmasın. O havada
+    /// ücretsiz parça yoksa eski davranış: katalogun ilk ücretsiz parçası.
     public func resolvedTrack(_ track: MusicTrack?) -> MusicTrack? {
         guard let track else { return nil }
-        return isLocked(track) ? MusicLibrary.all.first { !$0.isPro } : track
+        guard isLocked(track) else { return track }
+        return MusicLibrary.all.first { !$0.isPro && $0.mood == track.mood }
+            ?? MusicLibrary.all.first { !$0.isPro }
     }
 }
 

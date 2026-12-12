@@ -29,7 +29,16 @@ struct ExportResultView<Overlay: View>: View {
     /// Öyleyse asıl Pro daveti BURADA yapılır: kullanıcı emeğinin sonucunu tam
     /// ekran görmüş, sevmiş ve neyi kaybedeceğini artık biliyor.
     var gotFirstFreeExport: Bool = false
+    /// Ekrandaki video FİLİGRANLI mı çıktı (export anındaki karar). Kullanıcı
+    /// bu ekrandan Pro'ya geçerse elindeki video hâlâ filigranlıdır; o zaman
+    /// "Filigransız yeniden oluştur" düğmesi gösterilir.
+    var isWatermarked: Bool = false
+    /// Pro daveti bu ekranın KENDİ sheet'inde açılır (bkz. `sheet`); çağırana
+    /// yalnız haber verilir (analitik).
     let onUpgrade: () -> Void
+    /// "Filigransız yeniden oluştur": sonuç ekranını kapatıp aynı işi yeniden
+    /// dışa aktarır. Yalnız kullanıcı dokununca çağrılır.
+    var onRecreate: () -> Void = {}
     let onEditAgain: () -> Void
     let onNewVideo: () -> Void
     /// Videonun üstüne canlı çizilecek katman (simulator montaj önizlemesinde
@@ -51,7 +60,10 @@ struct ExportResultView<Overlay: View>: View {
     @State private var isSaving = false
     @State private var saveMessage: String?
     @State private var savedToPhotos = false
-    @State private var showShare = false
+    /// Açık modal. TEK sheet var (paylaşım ve paywall aynı enum üzerinden):
+    /// aynı view'a iki `.sheet` takmak SwiftUI'da yanlış içeriği açabiliyor
+    /// (bkz. `EditorView.sheet`).
+    @State private var sheet: ResultSheet?
     /// Başlık ve düğmeler videodan sonra belirsin — anı bir "sonuç" gibi
     /// göstermenin en ucuz yolu.
     @State private var revealed = false
@@ -97,7 +109,17 @@ struct ExportResultView<Overlay: View>: View {
         }
         .overlay(alignment: .topTrailing) { closeButton }
         .preferredColorScheme(.dark)
-        .sheet(isPresented: $showShare) { ShareSheet(items: [shownURL]) }
+        .sheet(item: $sheet) { sheet in
+            switch sheet {
+            case .share:
+                ShareSheet(items: [shownURL])
+            case .paywall:
+                // Paywall BU ekranın üstünde açılır: "Şimdi değil" kullanıcıyı
+                // videosuna geri getirir, editöre düşürmez. Pro açılınca
+                // paywall kendini kapatır (bkz. `PaywallView`).
+                PaywallView(reason: String(localized: "Filigransız dışa aktarım Pro'da"))
+            }
+        }
         .onAppear { play(shownURL) }
         // Oran değişince oynatıcı da değişir: Kaydet/Paylaş ile ekrandaki
         // görüntü ASLA farklı dosyayı göstermesin.
@@ -156,7 +178,7 @@ struct ExportResultView<Overlay: View>: View {
                 Button {
                     Haptics.tap()
                     Analytics.shared.log(.videoShared(templateID: templateID))
-                    showShare = true
+                    sheet = .share
                 } label: {
                     Label("Paylaş", systemImage: "square.and.arrow.up")
                         .font(.system(size: 16, weight: .semibold))
@@ -176,6 +198,7 @@ struct ExportResultView<Overlay: View>: View {
                     // videosunu ilk kez tam ekran gördüğü an.
                     Button {
                         Haptics.tap()
+                        sheet = .paywall
                         onUpgrade()
                     } label: {
                         HStack(spacing: 7) {
@@ -188,6 +211,24 @@ struct ExportResultView<Overlay: View>: View {
                     }
                     .buttonStyle(.plain)
                 }
+            } else if isWatermarked {
+                // Kullanıcı artık Pro ama ekrandaki video filigranlı çıkmıştı
+                // (Pro'yu bu ekrandan aldı). "Filigranı kaldır"ın yerini
+                // sözünü tutan düğme alır. Kendiliğinden BAŞLAMAZ: yeniden
+                // oluşturmak zaman alır, karar kullanıcının.
+                Button {
+                    Haptics.tap()
+                    onRecreate()
+                } label: {
+                    HStack(spacing: 7) {
+                        Image(systemName: "arrow.clockwise").font(.system(size: 11, weight: .semibold))
+                        Text("Filigransız yeniden oluştur").font(.system(size: 13, weight: .semibold))
+                    }
+                    .foregroundStyle(.black)
+                    .padding(.vertical, 9).padding(.horizontal, 18)
+                    .background(Color(hex: "#F2C14E"), in: Capsule())
+                }
+                .buttonStyle(.plain)
             }
 
             // MÜZİK İPUCU. Üçüncü parti bir editör kullanıcıya popüler şarkı
@@ -248,6 +289,7 @@ struct ExportResultView<Overlay: View>: View {
 
             Button {
                 Haptics.tap()
+                sheet = .paywall
                 onUpgrade()
             } label: {
                 HStack(spacing: 7) {
@@ -447,15 +489,27 @@ struct ExportResultView<Overlay: View>: View {
     }
 }
 
+/// Sonuç ekranının açabildiği modallar (bkz. `ExportResultView.sheet`).
+/// Generic view'ın DIŞINDA: içeride tanımlansa her `Overlay` türü için ayrı
+/// bir tür olurdu.
+private enum ResultSheet: String, Identifiable {
+    case share, paywall
+    var id: String { rawValue }
+}
+
 extension ExportResultView where Overlay == EmptyView {
     init(url: URL, templateID: String, templateName: String, duration: Double,
          accentHex: String, showsProUpsell: Bool, gotFirstFreeExport: Bool = false,
+         isWatermarked: Bool = false,
          onUpgrade: @escaping () -> Void,
+         onRecreate: @escaping () -> Void = {},
          onEditAgain: @escaping () -> Void, onNewVideo: @escaping () -> Void) {
         self.init(url: url, templateID: templateID, templateName: templateName,
                   duration: duration, accentHex: accentHex,
                   showsProUpsell: showsProUpsell,
-                  gotFirstFreeExport: gotFirstFreeExport, onUpgrade: onUpgrade,
+                  gotFirstFreeExport: gotFirstFreeExport,
+                  isWatermarked: isWatermarked, onUpgrade: onUpgrade,
+                  onRecreate: onRecreate,
                   onEditAgain: onEditAgain, onNewVideo: onNewVideo) { _ in EmptyView() }
     }
 }
