@@ -67,6 +67,43 @@ struct DemoProject: Identifiable {
     }
 }
 
+/// Galeri araması: önce TÜM İFADE, o hiç sonuç vermezse KELİME KELİME.
+///
+/// NEDEN İKİ GEÇİŞ: `matches` sorguyu tek parça arıyor. "ev turu" ne bir
+/// şablonun metninde ne de eş anlamlı tablosunda bitişik geçtiği için boş
+/// ekran veriyordu, oysa katalogda "Emlak Turu" var. Kelime geçişi her
+/// kelimenin AYRI AYRI tutmasını ister (metinde ya da tabloda) ve sonuçları
+/// kesiştirir. İfade geçişi önce koştuğu için "black friday", "spor salonu",
+/// "saç kesimi" gibi iki kelimelik anahtarlar eskisi gibi çalışır; kelime
+/// geçişi yalnızca boş ekranın yerine geçer, var olan sonucu genişletmez.
+enum TemplateSearch {
+
+    /// Kelime geçişinde sayılmayan bağlaçlar. Tek başına neredeyse her şablonun
+    /// metninde geçtikleri için ("ve", "the") kesişimi hiç daraltmazlar.
+    private static let stopWords: Set<String> = [
+        "ve", "ile", "icin", "bir", "de", "da", "ya",
+        "the", "and", "for", "with", "of", "to", "in", "an", "my", "your"
+    ]
+
+    static func filter(_ projects: [DemoProject], query: String) -> [DemoProject] {
+        let phraseSynonyms = TemplateSynonyms.matching(query)
+        let phrase = projects.filter { $0.matches(query, synonyms: phraseSynonyms) }
+        guard phrase.isEmpty else { return phrase }
+
+        // Tek harfli kelimeler ("a", "&") ve bağlaçlar atılır; geriye kelime
+        // kalmazsa boş sonuç doğrudur.
+        let words = query.searchNormalized
+            .components(separatedBy: CharacterSet.alphanumerics.inverted)
+            .filter { $0.count >= 2 && !stopWords.contains($0) }
+        guard !words.isEmpty else { return [] }
+        // Eş anlamlılar kelime başına BİR kez çözülür.
+        let clauses = words.map { ($0, TemplateSynonyms.matching($0)) }
+        return projects.filter { project in
+            clauses.allSatisfy { project.matches($0.0, synonyms: $0.1) }
+        }
+    }
+}
+
 /// Kullanıcının kelimesini katalogdaki şablonlara bağlayan eş anlamlı tablosu.
 ///
 /// NEDEN VAR: arama yalnız şablon adını, kategoriyi ve demo metinlerini
@@ -150,7 +187,7 @@ enum TemplateSynonyms {
             ["cat:food"],
         "spor, fitness, antrenman, egzersiz, spor salonu, koşu, yoga, pilates, gym, workout":
             ["cat:fitness"],
-        "emlak, konut, daire, kiralık, satılık, ilan, real estate, property, rent, listing":
+        "emlak, konut, ev, daire, kiralık, satılık, ilan, real estate, property, house, home, rent, listing":
             ["cat:realestate"],
         "moda, kıyafet, giyim, butik, kombin, fashion, outfit, clothing, boutique":
             ["cat:fashion"],

@@ -28,10 +28,8 @@ struct GalleryView: View {
         // ARAMA KATEGORİYİ AŞAR. Seçili kategoriyle süzülünce "fiyat" tek
         // sonuç veriyordu, oysa katalogda dört eşleşme var; kullanıcı aradığı
         // şablonun olmadığını sanıyordu.
-        // Eş anlamlı tablosu sorgu başına BİR kez çözülür, 127 şablon için
-        // ayrı ayrı değil (bkz. TemplateSynonyms).
-        let synonyms = TemplateSynonyms.matching(trimmed)
-        return library.projects.filter { $0.matches(trimmed, synonyms: synonyms) }
+        // Önce tüm ifade, boş kalırsa kelime kelime (bkz. TemplateSearch).
+        return TemplateSearch.filter(library.projects, query: trimmed)
     }
 
     var body: some View {
