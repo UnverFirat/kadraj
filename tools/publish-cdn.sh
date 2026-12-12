@@ -86,4 +86,4 @@ echo
 echo "Yükledikten sonra App/Info.plist içindeki TemplateCDNBaseURL'i"
 echo "kökün URL'iyle doldur (ör. https://cdn.ornek.com/v1) ve şunu doğrula:"
 echo "  curl -sI <url>/manifest.json | head -1     → 200 beklenir"
-echo "  cd App && ./build.sh -- --cdn <url>"
+echo "  cd App && ./build.sh -- --cdn file:///abs/path/to/dist/cdn   (yerel ağaç; --cdn yalnız debug derlemede)"

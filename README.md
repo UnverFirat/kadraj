@@ -171,8 +171,9 @@ vuruşunda yeniden render etmek kabul edilemezdi).
 
 **CDN'i yerelde denemek:**
 ```
-cd templates && python3 -m http.server 8765
-cd App && ./build.sh -- --cdn http://localhost:8765
+# Yerel http sunucu gerekmez: klasör doğrudan file:// ile verilir
+# (http://localhost artık açılmıyor — ATS istisnası kaldırıldı).
+cd App && ./build.sh -- --cdn file:///abs/path/to/templates
 ```
 Katalog kaynağı ("uygulama paketi" / "önbellek (çevrimdışı)" / "güncellendi")
 **Ayarlar → Geliştirici (debug)** bölümünde görünür; yayın derlemesinde bu bölüm

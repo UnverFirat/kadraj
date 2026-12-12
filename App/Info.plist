@@ -45,14 +45,6 @@
 	     medya seçimi PHPicker ile izinsiz yapılıyor). -->
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Oluşturduğun videoyu Fotoğraflar'a kaydetmek için.</string>
-	<!-- Yalnız geliştirme: `--cdn http://localhost:8765` ile depo templates/
-	     klasörünü yerel http sunucudan denemek için. Ürün CDN'i https olacağı
-	     için bu anahtar yayına çıkmadan kaldırılabilir. -->
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsLocalNetworking</key>
-		<true/>
-	</dict>
 	<!-- ŞABLON CDN'İ. Boşsa uygulama yalnız paketle gelen şablonlarla çalışır.
 	     Doldurulduğunda katalog (manifest + şablon JSON'ları + posterler) buradan
 	     tazelenir; `--cdn <url>` başlatma bayrağı geliştirmede bunu ezer.

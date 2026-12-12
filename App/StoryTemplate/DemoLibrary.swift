@@ -253,7 +253,8 @@ extension String {
 /// önce paketle gelen seed / önbellek gösterilir, ardından CDN'den tazelenir.
 ///
 /// Uygulamayı `--cdn <url>` ile başlatmak CDN'i etkinleştirir (geliştirmede
-/// `python3 -m http.server` ile depo `templates/` klasörünü yayınlamak yeterli).
+/// depo `templates/` klasörünü `file://` ile vermek yeterli:
+/// `--cdn file:///abs/path/to/templates`; yerel http sunucu ATS'e takılır).
 /// Argüman yoksa uygulama tamamen paketteki şablonlarla çalışır.
 @MainActor
 final class DemoLibrary: ObservableObject {
@@ -337,18 +338,24 @@ final class DemoLibrary: ObservableObject {
 
     /// Şablon CDN'inin kökü.
     ///
-    /// Sıra: `--cdn <url>` başlatma bayrağı (geliştirme) → `Info.plist`
-    /// `TemplateCDNBaseURL` (ürün) → nil (yalnız paket şablonları).
+    /// Sıra: `--cdn <url>` başlatma bayrağı (YALNIZ debug derleme) →
+    /// `Info.plist` `TemplateCDNBaseURL` (ürün) → nil (yalnız paket şablonları).
     ///
     /// Neden Info.plist: eskiden CDN YALNIZCA başlatma bayrağıyla açılıyordu,
     /// yani yayınlanan uygulama hiçbir zaman ağa çıkmıyordu — katalogun
     /// tamamı uygulama paketinden gelmek zorundaydı. Katalog büyüdükçe bu
     /// sürdürülebilir değil (bkz. docs/cdn-deployment.md).
     private static func cdnBaseURL() -> URL? {
+        #if DEBUG
+        // Yayınlanan uygulamada bir başlatma argümanı katalog kaynağını
+        // değiştirememeli. Yerel deneme `file://` ile yapılır
+        // (`--cdn file:///abs/path/to/templates`); http://localhost için
+        // gereken ATS istisnası Info.plist'ten kaldırıldı.
         let arguments = ProcessInfo.processInfo.arguments
         if let index = arguments.firstIndex(of: "--cdn"), index + 1 < arguments.count {
             return URL(string: arguments[index + 1])
         }
+        #endif
         guard let configured = Bundle.main.object(forInfoDictionaryKey: "TemplateCDNBaseURL")
                 as? String else { return nil }
         let trimmed = configured.trimmingCharacters(in: .whitespacesAndNewlines)
