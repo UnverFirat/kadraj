@@ -86,8 +86,8 @@ struct MontagePreviewOverlay: View {
     private func displayText(_ layer: Layer, _ content: TextContent) -> String {
         var s = texts[layer.id] ?? content.default.resolved(languageCode: AppLanguage.code)
         // Motorla aynı kural (bkz. TemplateLayerBuilder.configureText):
-        // sabit tr_TR İngilizce metinde "i"yi "İ" yapıyordu.
-        if content.allCaps { s = s.uppercased(with: Locale.current) }
+        // sabit tr_TR İngilizce metinde "i"yi "İ" yapıyordu. "m²" küçük kalır.
+        if content.allCaps { s = TextCasing.uppercased(s, locale: Locale.current) }
         return s
     }
 

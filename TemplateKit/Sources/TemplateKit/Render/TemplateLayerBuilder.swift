@@ -515,8 +515,9 @@ public enum TemplateLayerBuilder {
                                       needsScrim: Bool,
                                       warnings: inout [String]) -> String {
         var string = edits.textOverrides[layer.id] ?? text.default.resolved()
-        // Locale'li uppercase: Türkçe i -> İ (locale'siz uppercased() I üretir).
-        if text.allCaps { string = string.uppercased(with: Locale.current) }
+        // Locale'li uppercase: Türkçe i -> İ (locale'siz uppercased() I üretir);
+        // "m²" gibi birimler küçük kalır (bkz. TextCasing).
+        if text.allCaps { string = TextCasing.uppercased(string, locale: Locale.current) }
 
         let highlight = text.highlightColorRole.flatMap {
             resolvedColor($0, context: context, layerID: layer.id, warnings: &warnings)

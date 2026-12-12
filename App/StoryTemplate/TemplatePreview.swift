@@ -230,7 +230,8 @@ struct TemplatePreview: View {
         let raw = texts[layer.id] ?? content.default.resolved(languageCode: AppLanguage.code)
         // Motorla AYNI locale (`Locale.current`): sabit tr_TR, İngilizce
         // cihazda "mini"yi önizlemede "MİNİ", export'ta "MINI" yapıyordu.
-        return content.allCaps ? raw.uppercased(with: Locale.current) : raw
+        // Kural da motorla AYNI fonksiyon: "m²" küçük kalır (bkz. TextCasing).
+        return content.allCaps ? TextCasing.uppercased(raw, locale: Locale.current) : raw
     }
 
     // MARK: - Metin (motorun rasterizer'ı)
